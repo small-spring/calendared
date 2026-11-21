@@ -6,7 +6,7 @@ import { ymd } from "@/test-fixtures";
 const at = (s: string) => moment(s, "YYYY-MM-DD HH:mm");
 
 describe("nextToday: 1 分ごとに、今日と、カレンダーに出す月を決め直す", () => {
-    it("日付が変わっていなければ、どちらも変えない（店を書き換えて、画面を作り直させない）", () => {
+    it("日付が変わっていなければ、どちらも変えない（ストアを書き換えて、画面を作り直させない）", () => {
         const result = nextToday(at("2026-11-01 09:00"), at("2026-11-01 00:00"), at("2026-11-01 23:59"));
         expect(result).toEqual({ today: null, displayed: null });
     });
