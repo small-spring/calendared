@@ -1,41 +1,44 @@
 # Calendared
 
-Open your daily, weekly, monthly, quarterly, and yearly notes from a calendar, and mark any of them with an emoji.
+One calendar for your daily, weekly, monthly, quarterly, and yearly notes.
+Jump from a day to its year in one click, and mark any note with an emoji.
 
-**[Add to Obsidian](https://community.obsidian.md/plugins/calendared)** · Desktop and mobile · Obsidian 1.13.1 or later
+**[Add to Obsidian](https://community.obsidian.md/plugins/calendared)** · Desktop and mobile · Obsidian 1.13.1 or later<br>
+Using Periodic Notes, Calendar, or core Daily notes? [Your notes can stay where they are.](#coming-from-another-plugin)
 
 <img src="docs/screenshots/listing/desktop-1.png" alt="Every periodic note, calendared: today's note with breadcrumbs and a mini calendar, and a month of stickers in the sidebar calendar">
 
+Click a day, week, month, or year in the calendar to open its note, or to create it. Dots show which notes exist.
+
 ## Features
 
-- **[Calendar](#the-calendar)**: Click a day, week, month, or year to open its note. Dots show which notes exist.
-- **[Breadcrumbs and mini calendar](#breadcrumbs-and-mini-calendar)**: Above every note. Go from a day to its week,
-  month, quarter, or year in one click.
-- **[Stickers](#stickers)**: One emoji for any periodic note, saved as a property. Search emoji in your language.
-- **[Your periods, your way](#note-names-and-weeks)**: Turn each period on or off, with its own name format, folder,
-  and [template](#templates). Weeks start on Saturday, Sunday, or Monday.
-  [Quarters and years](#fiscal-quarters-and-years) can start in any month.
-- **Open now**: One button to the current note.
+<img src="docs/screenshots/listing/desktop-3.png" alt="Day to year, one click away: breadcrumbs and a mini calendar above a daily note">
+
+Breadcrumbs and a mini calendar sit above every periodic note. Click a larger period to open its note, or a nearby one
+to move.
+
+<img src="docs/screenshots/listing/desktop-2.png" alt="Emoji for any period: the sticker picker on a monthly note, and stickers on days, weeks, the month, and the year">
+
+Give any periodic note one emoji. It is saved in a property (`sticker: 🚀`), so it stays with the note.
+
+<img src="docs/screenshots/listing/desktop-4.png" alt="Daily to yearly, your way: each period turned on or off in the settings">
+
+Turn each period on or off, with its own name format, folder, and template. Weeks start on Saturday, Sunday, or Monday.
+Quarters and years can start in any month, for fiscal years.
 
 <p>
-  <img src="docs/screenshots/listing/desktop-2.png" alt="Emoji for any period: the sticker picker on a monthly note" width="49%">
-  <img src="docs/screenshots/listing/desktop-3.png" alt="Day to year, one click away: breadcrumbs and the mini calendar" width="49%">
+  <img src="docs/screenshots/listing/mobile-1.png" alt="The calendar on a phone" width="32%">
+  <img src="docs/screenshots/listing/mobile-2.png" alt="Breadcrumbs and a mini calendar on a phone" width="32%">
+  <img src="docs/screenshots/listing/mobile-3.png" alt="Searching emoji in Japanese on a phone" width="32%">
 </p>
 
-Calendared is a fork of [Periodic Notes Calendar](https://github.com/luiisca/obsidian-periodic-notes-calendar) by Luis Cadillo,
-maintained separately by small-spring. Please report problems here, not to the original project.
+Works on phones, too. Search emoji in English and up to 20 more languages.
 
-## Coming from another plugin
+## Ideas
 
-Calendared has its own settings. It doesn't read those of core Daily notes, Periodic Notes, or Calendar. To see the
-notes you already have:
-
-- Set each period's format and folder to the ones you used. Only notes in that folder (or a folder inside it) count.
-- Formats use the same tokens as core Daily notes and Periodic Notes. A weekly format with locale weeks, like
-  Periodic Notes' `gggg-[W]ww`, works, but the settings suggest `GGGG-[W]WW` to match the calendar's ISO week numbers.
-- If core Daily notes stays on, give it the same format and folder (some plugins, such as Day Planner, read its
-  settings). Otherwise each can create its own note for the same day.
-- Stickers from Periodic Notes Calendar (tags like `#😀` in the note) aren't read. Calendared keeps them in a property.
+- **Weekly review**: From any day's note, click its week in the breadcrumbs.
+- **Mood or habit log**: A sticker per day, and the month at a glance.
+- **Fiscal year**: Quarterly and yearly notes that start in April.
 
 ## Getting started
 
@@ -43,12 +46,40 @@ notes you already have:
    (the first time, turn off **Restricted mode**).
 2. In **Settings → Calendared → Periodic notes**, turn on the periods you use (daily and weekly are on at first).
    Click one to set its format, folder, and template. Create the folder in Obsidian first.
-3. Open the calendar from the calendar icon in the ribbon, and click a date to open or create its note.
-4. Click the sticker button (😊+) in a note's tab title bar to give it an emoji.
+3. Click the calendar icon in the ribbon, then click today. After you confirm, your first daily note opens.
+4. Click the sticker button (😊+) in the note's tab title bar to give it an emoji.
+
+## Coming from another plugin
+
+Your notes can stay where they are. Calendared has its own settings, so point it at them:
+
+- **Periodic Notes, Calendar, or core Daily notes**: For each period, enter the format and folder you used.
+  Under the format, the settings show how many of your notes it reads.
+- **Notes in year or month folders** (like `Daily/2026/2026-12-08.md`): Put the folders in the format
+  (`YYYY/YYYY-MM-DD`). The calendar looks for each note at the folder plus the name the format writes.
+- **Weekly notes named like `gggg-[W]ww`** (Periodic Notes' default): They work. The settings offer `GGGG-[W]WW`, which
+  matches the calendar's ISO week numbers, and can rename your notes to it.
+- **Core Daily notes**: If you keep it on (some plugins, such as Day Planner, read its settings), give it the same format
+  and folder. Otherwise each can create its own note for the same day.
+- **Periodic Notes Calendar** (the plugin Calendared is based on): Its stickers were tags like `#😀` in the note, which
+  Calendared doesn't read. Add them again, or write `sticker: 😀` in the note's properties.
+
+## FAQ
+
+**My notes don't show up on the calendar.** The calendar looks for each note at the period's folder plus the name the
+format writes, exactly. If your notes are in year or month folders, put those in the format (`YYYY/MM/YYYY-MM-DD`).
+
+**Week numbers differ from my old notes.** Calendared always numbers weeks by ISO 8601, whichever day your week starts on.
+Formats with `gggg` or `ww` can number weeks differently around New Year; the settings warn about this.
+
+**How do I open the calendar again?** Click the calendar icon in the ribbon, or run **Calendared: Toggle calendar interface**.
+
+**Does it go online?** Only when you add an emoji search language ([Network use](#network-use)).
 
 ## Guide
 
-### The calendar
+<details>
+<summary><b>The calendar</b></summary>
 
 - Click a date, a week number, the month, or the year to open its note, or to create it (you are asked first unless
   **Confirm before creating notes** is off). Ctrl/Cmd-click opens it in a new tab.
@@ -59,7 +90,10 @@ notes you already have:
 - With days and weeks both off, it shows months or years.
 - **Calendar language** sets the month and weekday names here and above notes. Note names keep Obsidian's language.
 
-### Breadcrumbs and mini calendar
+</details>
+
+<details>
+<summary><b>Breadcrumbs and mini calendar</b></summary>
 
 ```
             2026 › Q4 › Oct › W44 › 30th            ← breadcrumbs
@@ -73,7 +107,10 @@ notes you already have:
 - Each can be turned off, shown on phones only, or shown on other notes too (where they show "now").
   **Compact on desktop** makes the strip a small box at the top right.
 
-### Stickers
+</details>
+
+<details>
+<summary><b>Stickers</b></summary>
 
 - A note has at most one sticker, in a property (`sticker` by default, set by **Sticker property**). Writing
   `sticker: 🎉` yourself works too. `tags`, `aliases`, and `cssclasses` can't be used.
@@ -84,7 +121,10 @@ notes you already have:
   (Japanese: いいね → 👍). Each is downloaded once ([Network use](#network-use)).
 - After changing **Sticker property**, the settings offer to move the stickers to the new property.
 
-### Commands and hotkeys
+</details>
+
+<details>
+<summary><b>Commands and hotkeys</b></summary>
 
 | Command | What it does |
 | --- | --- |
@@ -96,7 +136,10 @@ notes you already have:
 No hotkeys are set by default. For example, in **Settings → Hotkeys**: Cmd/Ctrl+D for today's note, Cmd/Ctrl+← / → for
 the previous / next note (this replaces moving to the line's start / end in the editor), Cmd/Ctrl+M for this month's note.
 
-### Note names and weeks
+</details>
+
+<details>
+<summary><b>Note names and weeks</b></summary>
 
 The default formats are `YYYY-MM-DD`, `GGGG-[W]WW`, `YYYY-MM`, `YYYY-[Q]Q`, and `YYYY`. These tokens can be used:
 
@@ -117,7 +160,10 @@ The default formats are `YYYY-MM-DD`, `GGGG-[W]WW`, `YYYY-MM`, `YYYY-[Q]Q`, and 
   puts it back to the default.
 - Weeks start on Saturday, Sunday, or Monday (**Week starts on**). Week numbers are always ISO 8601.
 
-### Fiscal quarters and years
+</details>
+
+<details>
+<summary><b>Fiscal quarters and years</b></summary>
 
 **Starts in**, on the Quarterly notes and Yearly notes pages, sets the month each starts in (separately).
 
@@ -126,7 +172,10 @@ The default formats are `YYYY-MM-DD`, `GGGG-[W]WW`, `YYYY-MM`, `YYYY-[Q]Q`, and 
   `[FY]YYYY-[Q]Q` names February to April 2027 `FY2027-Q4`.
 - Changing the month doesn't rename existing notes. Daily and monthly notes keep the calendar year.
 
-### Templates
+</details>
+
+<details>
+<summary><b>Templates</b></summary>
 
 Pick a template file for each period (moving or renaming it in Obsidian updates the setting). If the file is gone, new
 notes start empty with a notice. These placeholders are replaced when a note is created:
@@ -139,7 +188,10 @@ notes start empty with a notice. These placeholders are replaced when a note is 
 | `{{date+1d}}`, `{{date-1w}}` | Shifted dates |
 | `{{date:YYYY-MM-DD}}`, `{{title:dddd, MMMM Do YYYY}}` | Any [Moment.js format](https://momentjs.com/docs/#/displaying/format/) (calendar years and quarters) |
 
-### Colors and sticker size
+</details>
+
+<details>
+<summary><b>Colors and sticker size</b></summary>
 
 Use a [CSS snippet](https://help.obsidian.md/Extending+Obsidian/CSS+snippets):
 
@@ -157,6 +209,8 @@ Use a [CSS snippet](https://help.obsidian.md/Extending+Obsidian/CSS+snippets):
 }
 ```
 
+</details>
+
 ## Network use
 
 Calendared goes online only when you add a language under **Emoji search languages**. It downloads that language's
@@ -168,13 +222,17 @@ If the download fails (for example, a network blocks both), clone this repositor
 
 ## Credits and license
 
-- Based on [Periodic Notes Calendar](https://github.com/luiisca/obsidian-periodic-notes-calendar) v1.2.1 by
-  Luis Cadillo ([luiisca](https://github.com/luiisca)), the original author and a contributor to Calendared. Thank you.
-- Permission to list Calendared in the Obsidian community directory was asked of the original author on 2026-11-04 in
+Calendared is a fork of [Periodic Notes Calendar](https://github.com/luiisca/obsidian-periodic-notes-calendar),
+maintained separately by small-spring. Please [report problems here](https://github.com/small-spring/calendared/issues),
+not to the original project.
+
+- Based on Periodic Notes Calendar v1.2.1 by Luis Cadillo ([luiisca](https://github.com/luiisca)), the original author
+  and a contributor to Calendared. Thank you.
+- Listing in the Obsidian community directory was asked of the original author on 2026-11-04 in
   [luiisca/obsidian-periodic-notes-calendar#93](https://github.com/luiisca/obsidian-periodic-notes-calendar/issues/93).
-  There was no reply within 30 days, and the original had not been updated since February 2026, so Calendared is submitted
-  under the fork provision of [Obsidian's developer policies](https://docs.obsidian.md/community-directory/developer-policies#Forks).
-  Any concerns are welcome on that issue.
+  With no reply in 30 days and no update to the original since February 2026, Calendared is listed under the fork
+  provision of [Obsidian's developer policies](https://docs.obsidian.md/community-directory/developer-policies#Forks).
+  Concerns are welcome on that issue.
 - Modified by [small-spring](https://github.com/small-spring) since 2026-10-28. Every change and its date is in the git history.
   The changes up to 2026-11-02 are also listed in [docs/archive/customizations.md](docs/archive/customizations.md) (Japanese).
 - Most of the code is written by Claude (Anthropic's AI) using Claude Code, directed and reviewed by small-spring.

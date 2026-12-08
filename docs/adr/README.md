@@ -67,6 +67,7 @@
 | [0057](0057-no-engine-strict.md) | npm の版の決まり（engines）は警告にとどめ、インストールを止めない | 公開 | 採用 | 2026-12-08 | 済 |
 | [0058](0058-original-author-as-former.md) | 一覧の Attribution では、元の作者を「Former」（前の貢献者）にする | 公開 | 採用 | 2026-12-08 | 済 |
 | [0059](0059-listing-screenshots-with-headlines.md) | 一覧のスクリーンショットは、短い見出しを付けた絵にする | 公開 | 採用 | 2026-12-08 | 済 |
+| [0060](0060-readme-as-front-door.md) | README は入口にする（絵を先に、乗り換える人を迎え、細かい使い方は畳む）。短い説明には探す人の言葉を入れる | 公開 | 採用 | 2026-12-08 | 済 |
 <!-- adr-index:end -->
 
 ## 書き方

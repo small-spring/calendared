@@ -1,7 +1,7 @@
 # スクリーンショットの置き場所
 
 使う人に見せる画像を置く。今あるのは、コミュニティの一覧のページに上げる見出し付きの絵（`listing/`）だけで、
-ルートの [README.md](../../README.md) もその `desktop-1.png`〜`desktop-3.png` を使う（名前を変えたら README も直す）。
+ルートの [README.md](../../README.md) もその `desktop-1.png`〜`desktop-4.png` と `mobile-1.png`〜`mobile-3.png` を使う（名前を変えたら README も直す）。
 どれも PNG で、個人的なノートの名前や中身が写らないようにする。
 
 ## 一覧に上げるもの（listing/）

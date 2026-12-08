@@ -37,7 +37,11 @@
 2026-12-08 に 1.0.0 で[コミュニティの一覧](https://community.obsidian.md/plugins/calendared)に載った（手続きの記録は [archive/publishing.md](archive/publishing.md)、
 次からのリリースの手順は [guides/release.md](guides/release.md)）。
 
-- フォーラムの「Share & showcase」や Discord の `#updates` で知らせる（任意）— 自分
+- フォーラムの「Share & showcase」や Discord の `#updates` で知らせる（任意）。一覧は評価の順に並ぶので、早いうちの評価が効く — 自分
+- 一覧の短い説明を、`manifest.json` の新しい説明（daily・weekly などを含む文）にする。一覧の Edit listing で直せるなら先に直し、
+  だめなら次の版で入る（検索は名前・作者・短い説明だけを見る。[ADR-0060](adr/0060-readme-as-front-door.md)）— 自分
+- GitHub のリポジトリの About に、説明（短い説明と同じ文）と topics（`obsidian-plugin`・`calendar`・`daily-notes`・`periodic-notes` など）を入れる — 自分
+- 一覧のページの README が新しい版に変わったら、折りたたみ（`<details>`）と絵が出るかを見る — 自分と Claude
 - 元の作者から [#93](https://github.com/luiisca/obsidian-periodic-notes-calendar/issues/93) に返事が来たら、README のクレジットを内容に合わせて直す — 自分と Claude
 
 ## 3. いつか（必要になったら・要望が出たら）

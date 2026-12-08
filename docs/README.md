@@ -40,7 +40,8 @@ Calendared の文書。まず「誰が読むか」で分け、開発向けの中
 ## なぜそうしたか
 
 - [adr/](adr/): 設計判断の記録（ADR）。1 つの決定を 1 つのファイルに書く。一覧と書き方は [adr/README.md](adr/README.md)
-- [research/](research/): 決める前に調べたこと（事例など）。調べた日の情報で、あとから更新しない
+- [research/](research/): 決める前に調べたこと（事例など）。調べた日の情報で、あとから更新しない。
+  README の書き方と一覧での見つかり方は [research/2026-12-08-readme-and-discoverability.md](research/2026-12-08-readme-and-discoverability.md)
 - 個々の変更の理由や不具合の原因、元の版から何を変えたかは、コミットメッセージの本文（git の履歴）
 
 ## これから
@@ -67,7 +68,7 @@ Calendared の文書。まず「誰が読むか」で分け、開発向けの中
 ## 置き場所の決まり
 
 - 使う人が読むものはルートの README（英語）だけで、それ以外は開発向けとする。README は操作の言葉で書き、開発向けの文書へは
-  Documentation の節からだけリンクする（開発向けから README へのリンクはよい）
+  Credits and license の節からだけリンクする（開発向けから README へのリンクはよい）
 - 機能の振る舞いは features/、コードの仕組みは code/、決めた理由は adr/、調べたことは research/、これから作るものの設計は plans/、
   作業は todo.md、やり方は guides/ に分ける。同じことを 2 か所に書かない（ほかの場所からはリンクする）
 - features/ と code/ の各ファイルは、見出しのすぐ下に「何が書いてあるか」と「ほかの場所にあるもの」を 1〜2 行で書く
