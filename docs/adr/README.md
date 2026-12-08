@@ -66,6 +66,7 @@
 | [0056](0056-emoji-data-tag.md) | 絵文字の検索の言葉は、動かさないタグを指定して取る | ステッカー | 採用 | 2026-11-04 | 済 |
 | [0057](0057-no-engine-strict.md) | npm の版の決まり（engines）は警告にとどめ、インストールを止めない | 公開 | 採用 | 2026-12-08 | 済 |
 | [0058](0058-original-author-as-former.md) | 一覧の Attribution では、元の作者を「Former」（前の貢献者）にする | 公開 | 採用 | 2026-12-08 | 済 |
+| [0059](0059-listing-screenshots-with-headlines.md) | 一覧のスクリーンショットは、短い見出しを付けた絵にする | 公開 | 採用 | 2026-12-08 | 済 |
 <!-- adr-index:end -->
 
 ## 書き方

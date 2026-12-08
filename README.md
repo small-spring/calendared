@@ -14,6 +14,10 @@ Luis Cadillo. It is maintained separately by small-spring, not by Luis Cadillo, 
 original project.
 
 <p>
+  <img src="docs/screenshots/desktop.png" alt="Calendared on the desktop: daily notes in folders, breadcrumbs and a mini calendar above today's note, and a month of stickers in the sidebar calendar">
+</p>
+
+<p>
   <img src="docs/screenshots/calendar.png" alt="The calendar with stickers" height="400">
   <img src="docs/screenshots/breadcrumbs.png" alt="Breadcrumbs and the mini calendar above a daily note" height="400">
 </p>
