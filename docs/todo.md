@@ -39,7 +39,6 @@
 決まりと要件、issue の下書きは [guides/publishing.md](guides/publishing.md)。上から順に進める。
 「自分」は手でやること（GitHub への書き込み、決めごと、実機の確認）、「Claude」はコードや文書の作業。
 
-- `versions.json`（どの版がどの `minAppVersion` から動くかの対応表）を作るか決める。任意 — Claude
 - 申請（手順は guides/publishing.md の「申請の手順」）
   - Release を作る（0.1.0）。`manifest.json` の `version` と同じタグを push すると、ワークフローが下書きを作る（[guides/development.md](guides/development.md) の「Release」）— 自分
   - Release に添付したファイルを試しの Vault に置いて、動くか確かめる（BRAT は使わない。2026-12-08 に決めた）— Claude
@@ -169,6 +168,16 @@
 
 - プラグインの文言（設定画面、コマンド名、通知）を訳す。今は英語だけ。訳すなら文言を 1 か所に集めて英語・日本語の 2 つから始める。
   公開するなら英語が基本で、日本語は後からでよい
+
+### リリース
+
+- `versions.json` を作る: `manifest.json` の `minAppVersion` を上げるとき — Claude（2026-12-08 に、それまでは作らないと決めた）
+  - 何か: プラグインの版ごとに、動く Obsidian のいちばん古い版を書いた表。リポジトリの一番上に置く。例: `{"0.1.0": "1.13.1", "0.2.0": "1.14.0"}`
+  - 何に効くか: Obsidian が古くて最新の版を入れられない人に、その Obsidian で動くいちばん新しい版を Obsidian が選んで入れる。
+    表がないと、その人は入れることも更新することもできない
+  - 今作らない理由: 最初の公開（0.1.0）では、表は `manifest.json` と同じ 1 行になるだけで、審査にも要らない
+  - 作るとき: 上げる前の版と、その版の `minAppVersion` を表に残したうえで、新しい版の行を足す。表を書き換えるのは、
+    既定のブランチ（`custom`）の先頭のものが読まれるため、Release を出すのと同じときにする
 
 ## 見送ったこと
 

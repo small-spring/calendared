@@ -215,7 +215,7 @@ If the core plugin **Daily notes** is also on, both can create a note for the sa
 
 ## Customization
 
-The colors can be changed with a [CSS snippet](https://help.obsidian.md/Extending+Obsidian/CSS+snippets). The calendar
+The colors and the sticker size can be changed with a [CSS snippet](https://help.obsidian.md/Extending+Obsidian/CSS+snippets). The calendar
 is `#pnc-container`, and the breadcrumbs and mini calendar are `.calendared-nav`:
 
 ```css
@@ -228,6 +228,7 @@ is `#pnc-container`, and the breadcrumbs and mini calendar are `.calendared-nav`
   --color-text-table-header: var(--text-muted);
   --color-background-weekend: transparent;
   /* also --color-text-<period>-bttn and --color-background-<period>-bttn, for day, week, month, quarter, year */
+  --calendared-sticker-size: 16px;
 }
 ```
 
