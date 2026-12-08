@@ -6,88 +6,72 @@ Open your daily, weekly, monthly, quarterly, and yearly notes from a calendar, a
 
 <img src="docs/screenshots/listing/desktop-1.png" alt="Every periodic note, calendared: today's note with breadcrumbs and a mini calendar, and a month of stickers in the sidebar calendar">
 
-## Features
-
-**[Calendar](#the-calendar)**: Click a day, week, month, or year to open its note. Dots show which notes exist.
-
-<img src="docs/screenshots/readme/calendar.png" alt="The calendar: a month with week numbers, dots for existing notes, and stickers" width="400">
-
-**[Breadcrumbs and mini calendar](#breadcrumbs-and-mini-calendar)**: Above every note. Go from a day to its week,
-month, quarter, or year in one click.
-
-<img src="docs/screenshots/readme/breadcrumbs.png" alt="Above a daily note: breadcrumbs from the year down to the day, and the week around it" width="800">
-
-**[Stickers](#stickers)**: One emoji for any periodic note, saved as a property. Search emoji in your language.
-
-<img src="docs/screenshots/readme/stickers.png" alt="The sticker picker on a monthly note, and stickers on days, weeks, the month, and the year in the calendar" width="700">
-
-**[Your periods, your way](#note-names-and-weeks)**: Turn each period on or off, with its own name format, folder,
-and [template](#templates). Weeks start on Saturday, Sunday, or Monday.
-[Quarters and years](#fiscal-quarters-and-years) can start in any month.
-
-<img src="docs/screenshots/readme/periods.png" alt="The settings: the five periods, each with a toggle, its format, and its folder" width="600">
-
-**Open now**: One button to the current note.
-
 Calendared is a fork of [Periodic Notes Calendar](https://github.com/luiisca/obsidian-periodic-notes-calendar) by Luis Cadillo,
 maintained separately by small-spring. Please report problems here, not to the original project.
 
-## Coming from another plugin
+## Installation
 
-Calendared has its own settings. It doesn't read those of core Daily notes, Periodic Notes, or Calendar. To see the
-notes you already have:
+1. On [Calendared's page](https://community.obsidian.md/plugins/calendared) in the community directory, click
+   **Add to Obsidian**. Or in Obsidian, open **Settings → Community plugins → Browse** and search for "Calendared"
+   (if asked, turn on community plugins first).
+2. Click **Install**, then **Enable**.
+3. Click the calendar icon in the ribbon to open the calendar.
 
-- Set each period's format and folder to the ones you used. Only notes in that folder (or a folder inside it) count.
-- Formats use the same tokens as core Daily notes and Periodic Notes. A weekly format with locale weeks, like
-  Periodic Notes' `gggg-[W]ww`, works, but the settings suggest `GGGG-[W]WW` to match the calendar's ISO week numbers.
-- If core Daily notes stays on, give it the same format and folder (some plugins, such as Day Planner, read its
-  settings). Otherwise each can create its own note for the same day.
-- Stickers from Periodic Notes Calendar (tags like `#😀` in the note) aren't read. Calendared keeps them in a property.
+Daily and weekly notes are on at first. Turn on other periods, and pick each one's folder and template, in
+**Settings → Calendared → Periodic notes**.
 
-## Getting started
+## Features
 
-Click the calendar icon in the ribbon, then a date, to open or create its note. To choose the periods you use and
-each one's folder and template, open **Settings → Calendared → Periodic notes**.
+### Calendar
 
-## Guide
+<img src="docs/screenshots/readme/calendar.png" alt="The calendar: a month with week numbers, dots for existing notes, and stickers" width="400">
 
-### The calendar
-
-- Click a date, a week number, the month, or the year to open its note, or to create it (you are asked first unless
-  **Confirm before creating notes** is off). Ctrl/Cmd-click opens it in a new tab.
-- Right-click a date to open it in a new tab or to the right, duplicate, delete, create, or set its sticker.
-- Hover a date with Ctrl/Cmd held to preview it (set in the core plugin **Page preview**, source "Calendared").
-- The calendar follows the open note and highlights it (and its week, with weekly notes on).
-  **Open now** at the top right goes back to now. It is also in every note's tab title bar.
-- With days and weeks both off, it shows months or years.
-- **Calendar language** sets the month and weekday names here and above notes. Note names keep Obsidian's language.
+- Click a day, a week number, the month, or the year to open its note, or to create it. Dots show which notes exist.
+- Ctrl/Cmd-click opens it in a new tab. Right-click for more, such as duplicate and delete.
+- **Open now**, at the top right and in every note's title bar, goes to the current note.
 
 ### Breadcrumbs and mini calendar
 
-```
-            2026 › Q4 › Oct › W44 › 30th            ← breadcrumbs
-‹   Mon 27   Tue 28   Wed 29  [Thu 30]  Fri 31   Sat 1   Sun 2   ›   ← mini calendar
-```
+<img src="docs/screenshots/readme/breadcrumbs.png" alt="Above a daily note: breadcrumbs from the year down to the day, and the week around it" width="800">
 
-- **Breadcrumbs**: Click a larger period to open its note. A week belongs to the month, quarter, and year of its Thursday;
-  a quarter, to the year of its second month.
-- **Mini calendar**: The notes around the open one in the same period, with dots and stickers. ‹ › look further.
-  For daily notes, **Days for daily notes** picks the calendar week or three days on each side.
-- Each can be turned off, shown on phones only, or shown on other notes too (where they show "now").
-  **Compact on desktop** makes the strip a small box at the top right.
+- Above every note. Click a larger period in the breadcrumbs, or a nearby one in the mini calendar, to open its note.
+- Turn each off, or show it on phones only. **Compact on desktop** makes it a small box at the top right.
 
 ### Stickers
 
-- A note has at most one sticker, in a property (`sticker` by default, set by **Sticker property**). Writing
-  `sticker: 🎉` yourself works too. `tags`, `aliases`, and `cssclasses` can't be used.
-- Add one from the sticker button, the command **Manage sticker**, or by right-clicking a date. Remove it with the
-  picker's trash button or **Remove sticker**.
-- Stickers show on the calendar, its month and year titles, and the mini calendar.
-- Emoji search is in English, plus up to 20 languages you add under **Emoji search languages**
-  (Japanese: いいね → 👍). Each is downloaded once ([Network use](#network-use)).
-- After changing **Sticker property**, the settings offer to move the stickers to the new property.
+<img src="docs/screenshots/readme/stickers.png" alt="The sticker picker on a monthly note, and stickers on days, weeks, the month, and the year in the calendar" width="700">
 
-### Commands and hotkeys
+- Give any periodic note one emoji, from the button in its title bar or by right-clicking a date. It is saved in a
+  property (`sticker` by default).
+- Search emoji in English and in languages you add, such as Japanese (いいね → 👍). Each language is downloaded once
+  ([Network use](#network-use)).
+
+### Your periods, your way
+
+<img src="docs/screenshots/readme/periods.png" alt="The settings: the five periods, each with a toggle, its format, and its folder" width="600">
+
+- Turn each period on or off, and set its name format, folder, and template ([formats and placeholders](#reference)).
+- Weeks start on Saturday, Sunday, or Monday. Week numbers follow ISO 8601.
+- Quarters and years can start in any month, for a fiscal year (shown as `2026–27`), and be named after the year they
+  start or end.
+
+## Moving from another plugin
+
+Calendared doesn't read the settings of core Daily notes, Periodic Notes, or Calendar. To see the notes you already have:
+
+- Set each period's format and folder to the ones you used. Only notes in that folder (or a folder inside it) count.
+- To rename your notes to a new format, set the new format, then follow the notice below it (or use **Migrate notes**
+  at the bottom of the settings). You check the list first, and links are updated.
+- Periodic Notes' weekly format `gggg-[W]ww` works, but the settings suggest `GGGG-[W]WW` to match the calendar's week
+  numbers.
+- If core Daily notes stays on, give it the same format and folder. Otherwise each can create its own note for the
+  same day.
+- Stickers from Periodic Notes Calendar (tags like `#😀` in the note) aren't read.
+
+## Reference
+
+<details>
+<summary>Commands</summary>
 
 | Command | What it does |
 | --- | --- |
@@ -96,10 +80,12 @@ each one's folder and template, open **Settings → Calendared → Periodic note
 | Toggle calendar interface | Open or close the calendar |
 | Manage sticker / Remove sticker | Add, change, or remove the open note's sticker |
 
-No hotkeys are set by default. For example, in **Settings → Hotkeys**: Cmd/Ctrl+D for today's note, Cmd/Ctrl+← / → for
-the previous / next note (this replaces moving to the line's start / end in the editor), Cmd/Ctrl+M for this month's note.
+No hotkeys are set by default. Add them in **Settings → Hotkeys**.
 
-### Note names and weeks
+</details>
+
+<details>
+<summary>Note name formats</summary>
 
 The default formats are `YYYY-MM-DD`, `GGGG-[W]WW`, `YYYY-MM`, `YYYY-[Q]Q`, and `YYYY`. These tokens can be used:
 
@@ -112,37 +98,26 @@ The default formats are `YYYY-MM-DD`, `GGGG-[W]WW`, `YYYY-MM`, `YYYY-[Q]Q`, and 
 | Yearly | `YYYY` year | `YY` |
 
 - Text in brackets stays as is (`[W]`). Daily notes can also use ISO week dates: `GGGG-[W]WW-E`.
-- A format can only use the tokens of periods that contain the whole period: a week can span two months or years, so
-  weekly formats can't use `YYYY` or `MM`.
-- Notes are found by their format; notes named otherwise don't show up. After changing a format, the settings offer to
-  rename the old notes (you check the list first; links are updated; back up before large changes).
-- While a format is invalid or empty, new notes of that period aren't created (a notice says so). Closing the settings
-  puts it back to the default.
-- Weeks start on Saturday, Sunday, or Monday (**Week starts on**). Week numbers are always ISO 8601.
+- A week can span two months or years, so weekly formats can't use `YYYY` or `MM`.
+- Notes named in another format don't show up.
 
-### Fiscal quarters and years
+</details>
 
-**Starts in**, on the Quarterly notes and Yearly notes pages, sets the month each starts in (separately).
-
-- With May, Q1 is May to July, and May 2026 to April 2027 is one year, shown as `2026–27`.
-- **Year in names** picks the year it starts (`2026`) or ends (`2027`). Starting in May and named after the end,
-  `[FY]YYYY-[Q]Q` names February to April 2027 `FY2027-Q4`.
-- Changing the month doesn't rename existing notes. Daily and monthly notes keep the calendar year.
-
-### Templates
-
-Pick a template file for each period (moving or renaming it in Obsidian updates the setting). If the file is gone, new
-notes start empty with a notice. These placeholders are replaced when a note is created:
+<details>
+<summary>Template placeholders</summary>
 
 | Placeholder | Becomes |
 | --- | --- |
-| `{{title}}`, `{{date}}` | The note's name. With a format, the first day of its period |
+| `{{title}}`, `{{date}}` | The note's name |
+| `{{date:YYYY-MM-DD}}`, `{{title:dddd, MMMM Do YYYY}}` | The first day of the note's period, in any [Moment.js format](https://momentjs.com/docs/#/displaying/format/) (calendar years and quarters) |
 | `{{time}}`, `{{currentDate}}` | The time and date now |
 | `{{monday}}` … `{{sunday}}` | That day in the note's week |
 | `{{date+1d}}`, `{{date-1w}}` | Shifted dates |
-| `{{date:YYYY-MM-DD}}`, `{{title:dddd, MMMM Do YYYY}}` | Any [Moment.js format](https://momentjs.com/docs/#/displaying/format/) (calendar years and quarters) |
 
-### Colors and sticker size
+</details>
+
+<details>
+<summary>Colors and sticker size</summary>
 
 Use a [CSS snippet](https://help.obsidian.md/Extending+Obsidian/CSS+snippets):
 
@@ -159,6 +134,8 @@ Use a [CSS snippet](https://help.obsidian.md/Extending+Obsidian/CSS+snippets):
   --calendared-sticker-size: 16px;
 }
 ```
+
+</details>
 
 ## Network use
 

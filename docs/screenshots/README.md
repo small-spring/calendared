@@ -34,7 +34,7 @@
 
 ## README の機能ごとの絵（readme/）
 
-README の Features で、機能ごとに 1 枚ずつ見せる。一覧の絵から、見出しと背景を除いて切り出したもの（大きさはそのまま）。
+README の Features で、機能ごとの小見出しの下に 1 枚ずつ見せる。一覧の絵から、見出しと背景を除いて切り出したもの（大きさはそのまま）。
 一覧の絵を作り直したら、続けて [readme-images.mjs](readme-images.mjs) を実行する（切り出す場所はスクリプトの中。
 listing-slides.mjs と同じく Chrome を使い、別の Chrome を使うなら `CHROME` に入れる）。
 
@@ -49,7 +49,7 @@ node docs/screenshots/readme-images.mjs
 | `stickers.png` | `desktop-2.png` | 月のノートのステッカーの画面と、ステッカーの付いたカレンダー（タブの行を除く） |
 | `periods.png` | `desktop-4.png` | 設定の Periodic notes（周期ごとの行） |
 
-Open now は小さなボタンだけなので、絵を付けていない。
+Open now は小さなボタンだけなので、節を分けずに Calendar の節に書いている（カレンダーの絵の右上にボタンが写っている）。
 
 ## 撮り直すとき
 
