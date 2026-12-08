@@ -40,7 +40,7 @@
 「自分」は手でやること（GitHub への書き込み、決めごと、実機の確認）、「Claude」はコードや文書の作業。
 
 - 申請（手順は guides/publishing.md の「申請の手順」）
-  - Release を作る（0.1.0）。`manifest.json` の `version` と同じタグを push すると、ワークフローが下書きを作る（[guides/development.md](guides/development.md) の「Release」）— 自分
+  - Release を作る（0.1.0）。下書きは 2026-12-08 にワークフローで作った。説明を書いて公開する（[guides/development.md](guides/development.md) の「Release」）— 自分
   - Release に添付したファイルを試しの Vault に置いて、動くか確かめる（BRAT は使わない。2026-12-08 に決めた）— Claude
   - community.obsidian.md でプラグインを登録する — 自分
   - 自動の審査で指摘されたら直す — Claude と自分
