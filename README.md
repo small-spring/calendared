@@ -39,12 +39,8 @@ notes you already have:
 
 ## Getting started
 
-1. In Obsidian, open **Settings → Community plugins → Browse**, search for "Calendared", and install and enable it
-   (the first time, turn off **Restricted mode**).
-2. In **Settings → Calendared → Periodic notes**, turn on the periods you use (daily and weekly are on at first).
-   Click one to set its format, folder, and template. Create the folder in Obsidian first.
-3. Open the calendar from the calendar icon in the ribbon, and click a date to open or create its note.
-4. Click the sticker button (😊+) in a note's tab title bar to give it an emoji.
+Click the calendar icon in the ribbon, then a date, to open or create its note. To choose the periods you use and
+each one's folder and template, open **Settings → Calendared → Periodic notes**.
 
 ## Guide
 
