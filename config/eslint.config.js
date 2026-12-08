@@ -27,6 +27,7 @@ export default defineConfig([
     files: ["src/**/*.test.ts", "src/test-*.ts"],
     rules: {
       "no-restricted-imports": "off",
+      "@typescript-eslint/no-restricted-imports": "off",
       "import/no-nodejs-modules": "off",
     },
   },

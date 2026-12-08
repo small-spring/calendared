@@ -35,7 +35,7 @@ export const onInputKeydown = (ev: KeyboardEvent) => {
   // This listener runs before emoji-mart's, which is on the same input without capture
   if (ev.key === 'ArrowUp') {
     const root = input.getRootNode();
-    const emojiSelected = root instanceof ShadowRoot && root.querySelector('.category button[aria-selected]');
+    const emojiSelected = root.instanceOf(ShadowRoot) && root.querySelector('.category button[aria-selected]');
     // Calendared: the picker's own document, which is a pop-out window's when opened from one
     const removeButton = input.ownerDocument.getElementById(STICKER_PICKER_ID)?.querySelector<HTMLElement>('.pnc-sticker-remove');
     if (!emojiSelected && removeButton) {
@@ -74,7 +74,7 @@ export function initializePicker(
   // unregistered `Picker` throws "Illegal constructor". Use whichever class is actually registered.
   const RegisteredPicker = (customElements.get("em-emoji-picker") as typeof Picker | undefined) ?? Picker;
   const pickerEl = new RegisteredPicker(pickerOptions);
-  const style = getComputedStyle(document.body)
+  const style = getComputedStyle(activeDocument.body)
   const h = parseInt(style.getPropertyValue('--accent-h'));
   const s = parseInt(style.getPropertyValue('--accent-s'));
   const l = parseInt(style.getPropertyValue('--accent-l'));
@@ -132,7 +132,7 @@ function handleMutationObserver(shadowRoot: ShadowRoot | null) {
  * for emoji-mart, which takes colors as `--rgb-*` triplets
  */
 function cssColorToRgb(color: string): [number, number, number] {
-  const probe = document.body.createDiv();
+  const probe = activeDocument.body.createDiv();
   probe.style.color = color;
   const [r = 0, g = 0, b = 0] = (getComputedStyle(probe).color.match(/\d+(\.\d+)?/g) ?? []).map(Number);
   probe.remove();

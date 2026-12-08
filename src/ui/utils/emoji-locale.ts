@@ -75,13 +75,7 @@ const I18N: Record<EmojiSearchLanguage, Record<string, unknown>> = {
 };
 
 function getObsidianLanguage(): string {
-  // getLanguage() exists since Obsidian 1.8; older versions keep the language in localStorage
-  try {
-    if (typeof getLanguage === "function") return getLanguage();
-  } catch {
-    // fall through
-  }
-  return window.localStorage.getItem("language") || "en";
+  return getLanguage() || "en";
 }
 
 /** Options for the emoji-mart Picker: the data (with the language's keywords if turned on) and its interface text */

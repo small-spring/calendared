@@ -2,8 +2,9 @@
 
 ## はじめに（初日の手順）
 
-1. Node.js 24 LTS と npm 11.19 以上を入れる（持ち主は Homebrew の `node@24`）。`package.json` の `engines` と `.npmrc` の
-   `engine-strict=true` で、版が古いと `npm install` が止まる
+1. Node.js 24 LTS と npm 11.19 以上を入れる（持ち主は Homebrew の `node@24`）。版が古いと `npm install` が `EBADENGINE` の警告を出す
+   （止まらない。止めると一覧の審査が部品を入れられないため。[ADR-0057](../adr/0057-no-engine-strict.md)）。
+   npm が古いと `.npmrc` の `min-release-age` も効かないので、警告が出たら npm を上げる
 2. リポジトリを取ってきて、部品を入れる
 
    ```bash
@@ -88,7 +89,7 @@
     （何を聞かれても何かを返す Proxy）を使って読み込み、読み込み中に落ちたらコピーしない。
     読み込み順の不具合（例: `Cannot access 'X' before initialization`）は型チェックや ESLint では見つからないため
   - 動作や見た目は確かめないので、Obsidian での確認は別に必要
-  - `DEPLOY_MODE=development npm run deploy` で開発用の版を入れる。窓口の読み直しの時間などを Console に出す（`import.meta.env.DEV`）。
+  - `DEPLOY_MODE=development npm run deploy` で開発用の版を入れる。窓口の読み直しの時間などを Console に出す（`import.meta.env.DEV`。16 ms 以下は `console.debug` なので、Console の「Verbose」を表示すると見える）。
     Svelte の確認処理も入るので、本番の版より遅い。試し終わったら `npm run deploy` で本番の版に戻す
 - Windows・iPhone で試すときは [device-testing.md](device-testing.md)（Remotely Save で Calendared のフォルダだけを同期する）
 - `npm run emoji-language -- <言語> [Vault のパス]`（`scripts/add-emoji-language.mjs`。Vault は deploy と同じ決め方だが、`.deploy-vault` からは 1 行目だけ）: 絵文字の検索の言葉を、ダウンロードせずに
@@ -189,7 +190,8 @@ obsidian plugin:reload id=calendared
     設定を置き換えるときは `vi.mock("@/settings", async () => (await import("@/test-fixtures")).settingsModule())`
     （`vi.mock` の中身はファイルの頭に移されて先に動くので、道具は中で読み込む）。`settingsModule` は `settingsStore` と
     `periodRulesStore` を返す
-  - ESLint の「moment を直接読み込まない」決まりは、テストのファイルでは外している（`config/eslint.config.js`）
+  - ESLint の「moment を直接読み込まない」決まりは、テストのファイルでは外している（`config/eslint.config.js`）。
+    一覧の審査は自前の設定で調べるので、テストのファイルの `moment` の読み込みは警告として出る（直さない。テストは Obsidian の外で動くため）
 
 ## 依存パッケージと安全対策
 

@@ -24,7 +24,7 @@ export type VaultSource = {
 
 type Schedule = (run: () => void) => void;
 
-const nextFrame: Schedule = (run) => requestAnimationFrame(run);
+const nextFrame: Schedule = (run) => window.requestAnimationFrame(run);
 
 /**
  * Calendared: call `onChange` once Obsidian reports anything the vault source's answers may depend on: a file or folder
@@ -98,9 +98,8 @@ function measure(update: () => void) {
     update();
     void tick().then(() => {
         const ms = performance.now() - start;
-        // console.debug is hidden in the developer tools by default, and this runs in development builds only
-        // eslint-disable-next-line no-console
-        (ms > 16 ? console.warn : console.log)(`Calendared: re-read after a vault change in ${ms.toFixed(1)} ms`);
+        // development builds only. The quick ones go to console.debug, shown when the console's "Verbose" level is on
+        (ms > 16 ? console.warn : console.debug)(`Calendared: re-read after a vault change in ${ms.toFixed(1)} ms`);
     });
 }
 

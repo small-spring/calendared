@@ -42,6 +42,9 @@
 - 申請（手順は guides/publishing.md の「申請の手順」）
   - community.obsidian.md でプラグインを登録する — 自分
   - 自動の審査で指摘されたら直す — Claude と自分
+    - 残した警告（2026-12-08）: `package.json` の `emoji-regex` と `moment`（別のものに替えるようにという指摘）。
+      `emoji-regex` は、勧められる正規表現の `v` フラグ（`\p{RGI_Emoji}`）だと、対応していない古い iPhone で読み込みごと失敗するおそれがある。
+      `moment` はテストでしか使わない（Obsidian の外で動くため）。審査が警告のままで通さなければ考える
 - 公開が済んだら、文書を切り替える — Claude
   - 使う人から見た変更は、Release ごとの説明に英語で書く（[guides/development.md](guides/development.md) の「Release」。元の版との違いの記録は 2026-11-02 に archive/ に移した）
   - [guides/publishing.md](guides/publishing.md) を archive/ に移し、毎回のリリースの手順を guides/release.md に書く

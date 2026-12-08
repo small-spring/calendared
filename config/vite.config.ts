@@ -1,5 +1,5 @@
 import { svelte } from "@sveltejs/vite-plugin-svelte";
-import builtins from "builtin-modules";
+import { builtinModules as builtins } from "node:module";
 import { resolve } from "path";
 import { pathToFileURL } from "url";
 import { defineConfig } from "vite";

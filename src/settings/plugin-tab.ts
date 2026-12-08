@@ -138,14 +138,6 @@ export class SettingsTab extends PluginSettingTab {
     );
   }
 
-  /** Only Obsidian before 1.13 calls this; the settings need the definitions */
-  display() {
-    this.containerEl.empty();
-    this.containerEl.createEl("p", {
-      text: "Calendared's settings need Obsidian 1.13.1 or later. Update Obsidian to change them.",
-    });
-  }
-
   getControlValue(key: string): unknown {
     const s = settings();
     switch (key) {
@@ -539,7 +531,6 @@ export class SettingsTab extends PluginSettingTab {
             render: (setting) => {
               setting.setDesc(stickerPropertyDescription());
               setting.addText((text) => {
-                // eslint-disable-next-line obsidianmd/ui/sentence-case -- the default property name, written as it is
                 text.setPlaceholder("sticker").setValue(settings().stickerProperty);
                 // saved when leaving the field, so the property doesn't change with each letter typed
                 text.inputEl.addEventListener("blur", () => {
@@ -715,7 +706,6 @@ export class SettingsTab extends PluginSettingTab {
     };
     setting.addText((text) =>
       text
-        // eslint-disable-next-line obsidianmd/ui/sentence-case -- a property name, written as it is
         .setPlaceholder("mood")
         .setValue(previous)
         .onChange((value) => {

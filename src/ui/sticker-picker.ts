@@ -58,7 +58,7 @@ class StickerPicker {
     // a modal opening on top (e.g. a confirmation) closes the picker
     this.modalObserver = new MutationObserver((records) => {
       const modalAdded = records.some((record) =>
-        [...record.addedNodes].some((node) => node instanceof HTMLElement && node.className.contains(MODAL_CLASS)),
+        [...record.addedNodes].some((node) => node.instanceOf(HTMLElement) && node.className.contains(MODAL_CLASS)),
       );
       if (modalAdded) this.close();
     });
@@ -88,7 +88,7 @@ class StickerPicker {
     this.win.removeEventListener("keydown", this.onWindowKeydown);
 
     this.searchInput()?.blur();
-    if (returnFocus && this.anchorEl instanceof HTMLElement) this.anchorEl.focus();
+    if (returnFocus && this.anchorEl?.instanceOf(HTMLElement)) this.anchorEl.focus();
   }
 
   destroy() {

@@ -66,7 +66,7 @@ export class ViewActions {
   private place(button: HTMLElement) {
     button.dataset.calendaredAction = this.kind;
     const others = Array.from(button.parentElement?.children ?? []).filter(
-      (el): el is HTMLElement => el instanceof HTMLElement && el !== button && !!el.dataset.calendaredAction,
+      (el): el is HTMLElement => el.instanceOf(HTMLElement) && el !== button && !!el.dataset.calendaredAction,
     );
     const placement = actionPlacement(this.kind, others.map((el) => el.dataset.calendaredAction as ActionKind));
     if (!placement) return;

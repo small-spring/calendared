@@ -274,7 +274,7 @@ export default class PeriodicNotesCalendarPlugin extends Plugin {
   }
 
   public getTheme() {
-    return document.body.hasClass('theme-dark') ? 'dark' : 'light'
+    return activeDocument.body.hasClass('theme-dark') ? 'dark' : 'light'
   }
 
   registerEvents() {

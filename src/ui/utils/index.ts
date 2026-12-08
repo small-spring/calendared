@@ -32,13 +32,10 @@ export function getYears({ startRangeYear }: { startRangeYear: number }): IYears
     * example: [['Notice first part'], ['second part', 'u-pop'], ...]
     */
 export function genNoticeFragment(mssgFragments: ([string] | [string, string] | null)[]) {
-  const fragment = document.createDocumentFragment();
+  const fragment = createFragment();
   for (const mssg of mssgFragments) {
     if (mssg) {
-      const mssgSpan = document.createElement('span');
-      mssgSpan.textContent = mssg[0];
-      mssgSpan.className = mssg[1] || "";
-      fragment.appendChild(mssgSpan);
+      fragment.appendChild(createSpan({ text: mssg[0], cls: mssg[1] }));
     }
   }
 
