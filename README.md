@@ -6,6 +6,9 @@ each note, and from commands. Mark any periodic note with an emoji sticker and s
 
 Works on desktop and mobile. Needs Obsidian 1.13.1 or later.
 
+To install, open [Calendared in Obsidian's community directory](https://community.obsidian.md/plugins/calendared) and
+select **Add to Obsidian** (more in [Installation](#installation)).
+
 Calendared is a fork of [Periodic Notes Calendar](https://github.com/luiisca/obsidian-periodic-notes-calendar) by
 Luis Cadillo. It is maintained separately by small-spring, not by Luis Cadillo, so please report problems here, not to the
 original project.
