@@ -5,7 +5,9 @@ import { pathToFileURL } from "url";
 import { defineConfig } from "vite";
 
 // Calendared: the config files live in config/ to keep the repository's root short; paths are from the root (process.cwd())
-export default defineConfig({
+// Source maps only in development builds: the map's URL is an absolute file path, which would make main.js differ from
+// machine to machine, and the directory's review rebuilds main.js and compares it with the released one
+export default defineConfig(({ mode }) => ({
     plugins: [svelte()],
     css: {
         postcss: resolve(process.cwd(), "config"),
@@ -19,9 +21,7 @@ export default defineConfig({
             output: {
                 entryFileNames: "main.js",
                 assetFileNames: "styles.css",
-                sourcemapBaseUrl: pathToFileURL(
-                    resolve(process.cwd(), "dist")
-                ).toString(),
+                sourcemapBaseUrl: mode === "development" ? pathToFileURL(resolve(process.cwd(), "dist")).toString() : undefined,
             },
             external: [
                 "obsidian",
@@ -44,11 +44,11 @@ export default defineConfig({
         // made Vite warn on every build that the output could overwrite sources. Deploy and the release copy from here
         outDir: "dist",
         emptyOutDir: false,
-        sourcemap: true,
+        sourcemap: mode === "development",
     },
     resolve: {
         alias: {
             "@": resolve(process.cwd(), "src"),
         }
     }
-});
+}));

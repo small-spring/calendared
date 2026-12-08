@@ -5,7 +5,7 @@ export class PluginService {
   private static instance: TPlugin | null
 
   static init(plugin: Plugin) {
-    this.instance = plugin as TPlugin
+    this.instance = plugin
   }
 
   static getPlugin() {

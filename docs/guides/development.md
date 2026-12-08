@@ -73,8 +73,10 @@
 - `npm test`: テスト（下の「テスト」）
 - `npm run build`: ESLint（`npm run lint`）→ 型チェック（`npm run check`）→ ADR の一覧が古くないかの確認 → ビルド。どれかが落ちたら止まる。
   警告は出ない（出たら新しく起きたもの）
-  - できたものは `dist/`（`main.js`・`main.js.map`・`styles.css`。git に入れない）。deploy と Release は、これといちばん上の
+  - できたものは `dist/`（`main.js`・`styles.css`。git に入れない）。deploy と Release は、これといちばん上の
     `manifest.json` を使う
+  - ソースマップ（`main.js.map`）は開発用の版（`DEPLOY_MODE=development`）だけで作る。場所を絶対パスで書くので、
+    配る版に入れると機械ごとに `main.js` が変わり、一覧の審査が自分でビルドして比べたときに合わなくなるため（2026-12-08）
 - `npm run check`: svelte-check（TypeScript と Svelte の型チェック）だけを動かす。既知のエラー・警告はない（0 件）。
   ほかの部品の型定義は確かめない（`tsconfig.json` の `skipLibCheck`。emoji-mart の型定義に解けない読み込みがあるため）
 - `npm run lint-fix`: 型チェックのあと、ESLint で直せるものを直す。整形の道具（Prettier など）は使っていない。まわりのコードの書き方に合わせる

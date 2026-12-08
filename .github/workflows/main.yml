@@ -13,6 +13,10 @@ on:
 
 permissions:
   contents: write
+  # for the build provenance attestation of main.js and styles.css (actions/attest)
+  id-token: write
+  attestations: write
+  artifact-metadata: write
 
 jobs:
   release:
@@ -38,6 +42,13 @@ jobs:
           npm test
           npm run build
           node scripts/check-load.cjs dist/main.js
+      # lets anyone check that the released files were built here from this repository (`gh attestation verify`)
+      - name: Attest the build provenance
+        uses: actions/attest@v4
+        with:
+          subject-path: |
+            dist/main.js
+            dist/styles.css
       - name: Draft the release
         env:
           GH_TOKEN: ${{ github.token }}
