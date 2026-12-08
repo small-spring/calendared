@@ -1,14 +1,14 @@
-# 公開の手続き（参考）
+# 公開の手続き（済んだ記録）
 
-Calendared を Obsidian のコミュニティプラグインとして公開すると決めたときの、決まりと要件と下書き。一度だけの手続きなので、手順書ではなく参考として置く。
-**やることの一覧は [todo.md](../todo.md) の「公開の手続き」**（ここには書かない）。
+Calendared を Obsidian のコミュニティプラグインとして公開すると決めたときの、決まりと要件と下書き。一度だけの手続きの記録として残す。
 
 目標は、iPhone でも BRAT を使わずに、コミュニティプラグインから入れて使えるようにすること（2026-10-29 に決めた方向）。
-公開が済んだら、このファイルは [archive/](../archive/) に移す（以後のリリースの手順は、公開のときに guides/release.md として書く）。
+**2026-12-08 に 1.0.0 で[コミュニティの一覧](https://community.obsidian.md/plugins/calendared)に載った**（下の「申請の結果」）。
+以後のリリースの手順は [guides/release.md](../guides/release.md)。
 
 ## 方針（決めたこと）
 
-- **元の版の更新は取り込まない**。決まりは [guides/development.md](development.md) と `CLAUDE.md` に書いてある
+- **元の版の更新は取り込まない**。決まりは [guides/development.md](../guides/development.md) と `CLAUDE.md` に書いてある
 - **既定のブランチは `custom` のまま**（2026-11-04 に決めた）。審査は既定のブランチの先頭の `manifest.json` を読むが、名前は問われない。
   `main` に変えると、作業の決まりや文書を書き換える手間がかかるだけなので変えない
 - **`upstream`（元の版）の remote は残す**（2026-11-04 に決めた）。push はできないようにしてあり、元のコードを見比べる参照に使う。
@@ -154,7 +154,7 @@ small-spring
 - `THIRD_PARTY_NOTICES.md` に、ビルドした `main.js` に入る部品のライセンスをまとめた（2026-10-30。どれも MIT。MIT は著作権表示と許諾文を添えるのが条件）:
   emoji-mart 5.6.0、@emoji-mart/data 1.2.1、@floating-ui/dom 1.6.12（と @floating-ui/core・@floating-ui/utils）、clsx 2.1.1、
   emoji-regex 10.4.0、svelte 5.57.2、tailwind-merge 2.5.4、uuid 11.1.1、svelte-writable-derived 3.1.1
-  - 部品を足したり消したりしたら、ここも直す（[guides/development.md](development.md) の「依存パッケージと安全対策」）
+  - 部品を足したり消したりしたら、ここも直す（[guides/development.md](../guides/development.md) の「依存パッケージと安全対策」）
 - 絵文字の検索の言葉（`data/emoji-keywords/`）は Unicode CLDR のデータから作った。Unicode のライセンスが求める著作権表示とライセンス文を、
   `data/emoji-keywords/` と `THIRD_PARTY_NOTICES.md` に置いた
 - README のクレジットに書くこと: 元の版の名前とリンク、元の作者（Luis Cadillo / luiisca）、改変したことと日付、GPL-3.0、許可の issue
@@ -188,3 +188,21 @@ small-spring
 2. [community.obsidian.md](https://community.obsidian.md) に Obsidian のアカウントでサインインし、GitHub のアカウントを結びつける
 3. プラグインを登録する。既定のブランチの先頭の `manifest.json` が読まれる
 4. 自動の審査で指摘されたら直し、バージョンを上げた Release を作り直す
+
+## 申請の結果（2026-12-08）
+
+1 日で 0.1.0 → 0.1.1 → 1.0.0 と出し直し、1.0.0 で審査が通って一覧に載せた（Publish を押した）。
+
+- 一覧の管理画面でしたこと: 「Edit listing」で説明などを直した。「Attribution」に元の作者（luiisca）を足した
+  （一覧に貢献者として出る名前で、編集の権限は渡らない）。Release を出すたびに「Check for new releases」で審査を始めた
+- 0.1.0 の審査: 依存のインストールが失敗した（審査の npm が古く、`.npmrc` の `engine-strict` で止まった。
+  [ADR-0057](../adr/0057-no-engine-strict.md)）。ESLint（eslint-plugin-obsidianmd 0.6.0）の指摘を直した
+- 0.1.1 の審査: 審査が自分でビルドした `main.js` が、Release のものと合わなかった（ソースマップの場所を絶対パスで書いていたため。
+  配る版にはソースマップを入れないことにした）。版は、一覧に載せる版として 1.0.0 にした
+- 1.0.0 の審査: Satisfactory で通った。ビルドの照合（byte-for-byte）、来歴の証明（attestation）、依存の脆弱性、難読化はどれも問題なし。
+  残した警告（`:has`、`moment`、`emoji-regex`）は [todo.md](../todo.md) の「いつか」の「リリース」。
+  「Vault Enumeration」（Vault のすべてのファイルを列挙する）は、カレンダーがノートを探すのに要るので、そのままにした
+- 一覧の「Sponsor」に元の作者の Ko-fi（`ko-fi.com/luiscadillo`）が出る。Calendared の `manifest.json` には `fundingUrl` がなく、
+  リポジトリに `FUNDING.yml` もない。元の版の一覧にも同じ Ko-fi が出ている（元の版の `manifest.json` の `fundingUrl`）ので、
+  Attribution で元の作者を足したため、その作者の Sponsor が出ているとみられる（仕組みは確かめていない）
+- GitHub Actions が動くまでに、有効にする所が 2 か所あった（[guides/release.md](../guides/release.md)）

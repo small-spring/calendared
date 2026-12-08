@@ -12,6 +12,7 @@ Calendared の文書。まず「誰が読むか」で分け、開発向けの中
 | コードのどこに何があるか | [code/architecture.md](code/architecture.md) |
 | なぜそうしたか | [adr/](adr/)。個々の変更の理由はコミットの本文 |
 | 次に何をするか | [todo.md](todo.md) |
+| 新しい版を出したい | [guides/release.md](guides/release.md) |
 
 ここから下は開発向け（日本語）。ルートの README と [screenshots/](screenshots/) だけが使う人向け。
 
@@ -43,7 +44,7 @@ Calendared の文書。まず「誰が読むか」で分け、開発向けの中
 
 ## これから
 
-- [todo.md](todo.md): 作業の一覧（機能・不具合・公開の手続き・いつか・見送ったこと）。やることはここだけに書く
+- [todo.md](todo.md): 作業の一覧（機能・不具合・公開のあと・いつか・見送ったこと）。やることはここだけに書く
 - [plans/](plans/): これから作るものの設計（目指す姿と、決めることの一覧）
   - [plans/sticker-kinds.md](plans/sticker-kinds.md): ステッカーを複数の種類にする・使う周期を選ぶ（いつか）の設計
 
@@ -51,11 +52,12 @@ Calendared の文書。まず「誰が読むか」で分け、開発向けの中
 
 - [guides/development.md](guides/development.md): はじめに（初日の手順）・変更を入れるときの手順・ビルド・deploy・テスト・依存の更新・書き方の決まり
 - [guides/device-testing.md](guides/device-testing.md): Windows・iPhone の実機で試す
-- [guides/publishing.md](guides/publishing.md): 公開の手続きの決まり・要件・issue の下書き（公開が済んだら archive/ へ）
+- [guides/release.md](guides/release.md): 新しい版を出して、コミュニティの一覧に届けるまでの手順（一覧の審査で見られること）
 
 ## 使い終わったもの
 
 - [archive/](archive/): 済んだ手続きや、役目を終えた文書
+  - [archive/publishing.md](archive/publishing.md): コミュニティの一覧に載せるまでの手続き（2026-12-08 に 1.0.0 で載った。許可の issue、要件、審査の結果）
   - [archive/device-testing-setup.md](archive/device-testing-setup.md): 実機で試すための一度だけの準備
   - [archive/navigation.md](archive/navigation.md): ノートの間の移動の計画（要求の表。決めたことは ADR-0031）
   - [archive/customizations.md](archive/customizations.md): 元の版との違いの記録（2026-11-02 までの変更。それ以後は git の履歴）

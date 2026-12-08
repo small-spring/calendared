@@ -35,10 +35,13 @@ original project.
 
 ## Installation
 
-Calendared is not in the community plugin list yet. Once it is, install it from **Settings → Community plugins →
-Browse** in Obsidian (search for "Calendared"); that works on phones too.
+In Obsidian, open **Settings → Community plugins → Browse**, search for "Calendared", then install and enable it (the
+first time, turn off **Restricted mode**). This works on phones too. You can also open
+[Calendared in the community directory](https://community.obsidian.md/plugins/calendared) and select **Add to Obsidian**.
 
-Until then, build it from source on a computer:
+### Building from source
+
+To try changes that are not released yet, build it on a computer:
 
 1. Install [Node.js](https://nodejs.org/) (an LTS version is fine)
 2. Get the repository (cloning with GitHub Desktop also works):
