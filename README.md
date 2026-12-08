@@ -250,6 +250,9 @@ If the download fails (for example, behind a network that blocks both), run
   Luis Cadillo ([luiisca](https://github.com/luiisca)), the original author and a contributor to Calendared. Thank you.
 - Permission to list Calendared in the Obsidian community directory was asked of the original author on 2026-11-04 in
   [luiisca/obsidian-periodic-notes-calendar#93](https://github.com/luiisca/obsidian-periodic-notes-calendar/issues/93).
+  There was no reply within 30 days, and the original had not been updated since February 2026, so Calendared is submitted
+  under the fork provision of [Obsidian's developer policies](https://docs.obsidian.md/community-directory/developer-policies#Forks).
+  Any concerns are welcome on that issue.
 - Modified by [small-spring](https://github.com/small-spring) since 2026-10-28. Every change and its date is in the git history.
   The changes up to 2026-11-02 are also listed in [docs/archive/customizations.md](docs/archive/customizations.md) (Japanese).
 - Most of the code is written by Claude (Anthropic's AI) using Claude Code, directed and reviewed by small-spring.
