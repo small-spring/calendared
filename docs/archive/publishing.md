@@ -193,8 +193,8 @@ small-spring
 
 1 日で 0.1.0 → 0.1.1 → 1.0.0 と出し直し、1.0.0 で審査が通って一覧に載せた（Publish を押した）。
 
-- 一覧の管理画面でしたこと: 「Edit listing」で説明などを直した。「Attribution」に元の作者（luiisca）を足した
-  （一覧に貢献者として出る名前で、編集の権限は渡らない）。Release を出すたびに「Check for new releases」で審査を始めた
+- 一覧の管理画面でしたこと: 「Edit listing」で説明などを直した。「Attribution」に元の作者（luiisca）を足し、
+  あとで「Former」（前の貢献者）にした（一覧に貢献者として出る名前で、編集の権限は渡らない）。Release を出すたびに「Check for new releases」で審査を始めた
 - 0.1.0 の審査: 依存のインストールが失敗した（審査の npm が古く、`.npmrc` の `engine-strict` で止まった。
   [ADR-0057](../adr/0057-no-engine-strict.md)）。ESLint（eslint-plugin-obsidianmd 0.6.0）の指摘を直した
 - 0.1.1 の審査: 審査が自分でビルドした `main.js` が、Release のものと合わなかった（ソースマップの場所を絶対パスで書いていたため。
@@ -202,7 +202,7 @@ small-spring
 - 1.0.0 の審査: Satisfactory で通った。ビルドの照合（byte-for-byte）、来歴の証明（attestation）、依存の脆弱性、難読化はどれも問題なし。
   残した警告（`:has`、`moment`、`emoji-regex`）は [todo.md](../todo.md) の「いつか」の「リリース」。
   「Vault Enumeration」（Vault のすべてのファイルを列挙する）は、カレンダーがノートを探すのに要るので、そのままにした
-- 一覧の「Sponsor」に元の作者の Ko-fi（`ko-fi.com/luiscadillo`）が出る。Calendared の `manifest.json` には `fundingUrl` がなく、
-  リポジトリに `FUNDING.yml` もない。元の版の一覧にも同じ Ko-fi が出ている（元の版の `manifest.json` の `fundingUrl`）ので、
-  Attribution で元の作者を足したため、その作者の Sponsor が出ているとみられる（仕組みは確かめていない）
+- 一覧の「Sponsor」に、元の作者の Ko-fi（`ko-fi.com/luiscadillo`）が出ていた。プロフィールの寄付のリンクは、その人のすべての
+  プラグインのページに出るため（Obsidian の文書「Set up and claim」）。Attribution で元の作者を「Former」（前の貢献者）にしたら消えた
+  （[ADR-0058](../adr/0058-original-author-as-former.md)）
 - GitHub Actions が動くまでに、有効にする所が 2 か所あった（[guides/release.md](../guides/release.md)）
