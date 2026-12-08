@@ -106,6 +106,8 @@ git push origin 0.1.0
 ```
 
 - タグと `version` が違うと止まる。先に `manifest.json` と `package.json` の `version` を上げてコミットする
+- 手でも動かせる: GitHub の Actions → Release → Run workflow で、「Use workflow from」にタグを選ぶ（ブランチを選ぶとタグと `version` が違うので止まる）。
+  タグを push しても動かなかったときに使う
 - タグを付ける前に、ルートの README が今の機能と合っているかを確かめて直す
 
 ## Obsidian で確かめる（Obsidian CLI）

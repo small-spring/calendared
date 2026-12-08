@@ -2,12 +2,14 @@
 # Push a tag that matches manifest.json's version (e.g. `git tag 0.1.0 && git push origin 0.1.0`, no leading `v`).
 # This tests and builds the plugin (into dist/) and makes a draft release with main.js, manifest.json and styles.css;
 # check the draft on GitHub, write the notes and publish it.
+# It can also be run by hand: Actions → Release → Run workflow, and pick the tag (not a branch) under "Use workflow from".
 name: Release
 
 on:
   push:
     tags:
       - "*.*.*"
+  workflow_dispatch:
 
 permissions:
   contents: write
