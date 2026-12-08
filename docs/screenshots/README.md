@@ -1,8 +1,8 @@
 # スクリーンショットの置き場所
 
-使う人に見せる画像を置く。今あるのは、コミュニティの一覧のページに上げる見出し付きの絵（`listing/`）だけで、
-ルートの [README.md](../../README.md) もその `desktop-1.png`〜`desktop-3.png` を使う（名前を変えたら README も直す）。
-どれも PNG で、個人的なノートの名前や中身が写らないようにする。
+使う人に見せる画像を置く。コミュニティの一覧のページに上げる見出し付きの絵（`listing/`）と、そこから切り出した
+ルートの [README.md](../../README.md) の機能ごとの絵（`readme/`）がある。README は冒頭で `listing/desktop-1.png` も使う
+（名前を変えたら README も直す）。どれも PNG で、個人的なノートの名前や中身が写らないようにする。
 
 ## 一覧に上げるもの（listing/）
 
@@ -31,6 +31,25 @@
   ```bash
   node docs/screenshots/listing-slides.mjs <撮った画面のフォルダ>
   ```
+
+## README の機能ごとの絵（readme/）
+
+README の Features で、機能ごとに 1 枚ずつ見せる。一覧の絵から、見出しと背景を除いて切り出したもの（大きさはそのまま）。
+一覧の絵を作り直したら、続けて [readme-images.mjs](readme-images.mjs) を実行する（切り出す場所はスクリプトの中。
+listing-slides.mjs と同じく Chrome を使い、別の Chrome を使うなら `CHROME` に入れる）。
+
+```bash
+node docs/screenshots/readme-images.mjs
+```
+
+| ファイル | 切り出し元 | 中身 |
+| --- | --- | --- |
+| `calendar.png` | `desktop-1.png` | カレンダーのペイン |
+| `breadcrumbs.png` | `desktop-3.png` | 見出しバーと、パンくずとミニカレンダー |
+| `stickers.png` | `desktop-2.png` | 月のノートのステッカーの画面と、ステッカーの付いたカレンダー（タブの行を除く） |
+| `periods.png` | `desktop-4.png` | 設定の Periodic notes（周期ごとの行） |
+
+Open now は小さなボタンだけなので、絵を付けていない。
 
 ## 撮り直すとき
 

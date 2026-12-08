@@ -8,19 +8,26 @@ Open your daily, weekly, monthly, quarterly, and yearly notes from a calendar, a
 
 ## Features
 
-- **[Calendar](#the-calendar)**: Click a day, week, month, or year to open its note. Dots show which notes exist.
-- **[Breadcrumbs and mini calendar](#breadcrumbs-and-mini-calendar)**: Above every note. Go from a day to its week,
-  month, quarter, or year in one click.
-- **[Stickers](#stickers)**: One emoji for any periodic note, saved as a property. Search emoji in your language.
-- **[Your periods, your way](#note-names-and-weeks)**: Turn each period on or off, with its own name format, folder,
-  and [template](#templates). Weeks start on Saturday, Sunday, or Monday.
-  [Quarters and years](#fiscal-quarters-and-years) can start in any month.
-- **Open now**: One button to the current note.
+**[Calendar](#the-calendar)**: Click a day, week, month, or year to open its note. Dots show which notes exist.
 
-<p>
-  <img src="docs/screenshots/listing/desktop-2.png" alt="Emoji for any period: the sticker picker on a monthly note" width="49%">
-  <img src="docs/screenshots/listing/desktop-3.png" alt="Day to year, one click away: breadcrumbs and the mini calendar" width="49%">
-</p>
+<img src="docs/screenshots/readme/calendar.png" alt="The calendar: a month with week numbers, dots for existing notes, and stickers" width="400">
+
+**[Breadcrumbs and mini calendar](#breadcrumbs-and-mini-calendar)**: Above every note. Go from a day to its week,
+month, quarter, or year in one click.
+
+<img src="docs/screenshots/readme/breadcrumbs.png" alt="Above a daily note: breadcrumbs from the year down to the day, and the week around it" width="800">
+
+**[Stickers](#stickers)**: One emoji for any periodic note, saved as a property. Search emoji in your language.
+
+<img src="docs/screenshots/readme/stickers.png" alt="The sticker picker on a monthly note, and stickers on days, weeks, the month, and the year in the calendar" width="700">
+
+**[Your periods, your way](#note-names-and-weeks)**: Turn each period on or off, with its own name format, folder,
+and [template](#templates). Weeks start on Saturday, Sunday, or Monday.
+[Quarters and years](#fiscal-quarters-and-years) can start in any month.
+
+<img src="docs/screenshots/readme/periods.png" alt="The settings: the five periods, each with a toggle, its format, and its folder" width="600">
+
+**Open now**: One button to the current note.
 
 Calendared is a fork of [Periodic Notes Calendar](https://github.com/luiisca/obsidian-periodic-notes-calendar) by Luis Cadillo,
 maintained separately by small-spring. Please report problems here, not to the original project.
