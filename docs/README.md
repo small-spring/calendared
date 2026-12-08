@@ -34,7 +34,7 @@ Calendared の文書。まず「誰が読むか」で分け、開発向けの中
 
 ## 使う人向けの素材（screenshots/）
 
-- [screenshots/](screenshots/): ルートの README に載せるスクリーンショットと、一覧のページに上げる見出し付きの絵（`listing/`）。
+- [screenshots/](screenshots/): 一覧のページに上げる見出し付きの絵（`listing/`。ルートの README でも使う）。
   撮り直し方と作り方はその中の README
 
 ## なぜそうしたか

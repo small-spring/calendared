@@ -1,18 +1,8 @@
 # スクリーンショットの置き場所
 
-使う人に見せる画像を置く。ルートの [README.md](../../README.md) に載せるものと、コミュニティの一覧のページに上げるもの（`listing/`）がある。
+使う人に見せる画像を置く。今あるのは、コミュニティの一覧のページに上げる見出し付きの絵（`listing/`）だけで、
+ルートの [README.md](../../README.md) もその `desktop-1.png`〜`desktop-3.png` を使う（名前を変えたら README も直す）。
 どれも PNG で、個人的なノートの名前や中身が写らないようにする。
-
-## README に載せるもの
-
-ファイル名は README の `<img>` と合わせる。足すときは README にも足す。
-
-- `desktop.png`: PC 版の窓全体（ライトのテーマ）。左にフォルダごとのノート、真ん中に今日のノート（パンくずとミニカレンダー付き）、
-  右にステッカーのたくさん付いた月のカレンダー。使い方の雰囲気が一目でわかり、楽しそうに見えるように撮る
-- `calendar.png`: サイドのカレンダー。ドットとステッカーがいくつか付いた月
-- `breadcrumbs.png`: 日のノートの上のパンくずとミニカレンダー
-
-幅は 1000px くらいまでに縮める（GitHub の README の幅）。窓全体の `desktop.png` だけは、文字が読めるよう 1200px にした。
 
 ## 一覧に上げるもの（listing/）
 
@@ -44,7 +34,7 @@
 
 ## 撮り直すとき
 
-2026-11-02（`calendar.png`・`breadcrumbs.png`）と 2026-12-08（`desktop.png` と `listing/`）はこうした。
+2026-12-08 にはこうした（それより前の、README だけに載せていた画像は、この日に消した）。
 
 - 試しの Vault の設定（`.obsidian/plugins/calendared/data.json`、`app.json`、`appearance.json`）を、作業用のフォルダに写して控える
 - 見本ノート: [sample-notes.mjs](sample-notes.mjs) で、英語の見本ノート（2026 年 12 月。日のノートにステッカーを十個ほど、
@@ -73,7 +63,6 @@
 - スマホ: `obsidian dev:mobile on`（窓が開き直される）のあと、窓を 450×800 にする（`require('electron').remote.getCurrentWindow().setSize(450,800)`）。
   撮ると 900×1600 になる。カレンダーは `app.workspace.revealLeaf` で右から出す
 - 撮る: `obsidian dev:screenshot` で窓全体を撮る。設定の画面は別の窓なので、`capturePage()` で撮る（[development.md](../guides/development.md) の
-  「Obsidian で確かめる」）。テーマを変えた直後は描き変わりの途中が写ることがあるので、1〜2 秒待ってから撮る。
-  README のものは `sips -c <高さ> <幅> --cropOffset <上> <左>` で切り出す
+  「Obsidian で確かめる」）。テーマを変えた直後は描き変わりの途中が写ることがあるので、1〜2 秒待ってから撮る
 - 撮り終えたら、ほかの Vault にも効くもの（`language`、`emoji-mart.frequently`）が戻っているかを確かめる。
   試しの Vault の設定（プロパティの表示、スニペット、コアの Daily notes、窓の大きさ）も戻す
