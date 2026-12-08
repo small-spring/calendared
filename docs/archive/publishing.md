@@ -202,6 +202,9 @@ small-spring
 - 1.0.0 の審査: Satisfactory で通った。ビルドの照合（byte-for-byte）、来歴の証明（attestation）、依存の脆弱性、難読化はどれも問題なし。
   残した警告（`:has`、`moment`、`emoji-regex`）は [todo.md](../todo.md) の「いつか」の「リリース」。
   「Vault Enumeration」（Vault のすべてのファイルを列挙する）は、カレンダーがノートを探すのに要るので、そのままにした
+- アプリで見えるまで: 14 時すぎに Publish を押すと、一覧のページはすぐ出たが、アプリの検索には出ず、「Add to Obsidian」も「見つからない」になった。
+  アプリが読む表（`obsidianmd/obsidian-releases` の `community-plugins.json`）は 1 時間おきに写されるが、15 時 30 分の回では入らず
+  （写す元の表のキャッシュが古かったらしい）、16 時 22 分の回で入った。Publish から約 2 時間。しくみは [guides/release.md](../guides/release.md) の手順 7
 - 一覧の「Sponsor」に、元の作者の Ko-fi（`ko-fi.com/luiscadillo`）が出ていた。プロフィールの寄付のリンクは、その人のすべての
   プラグインのページに出るため（Obsidian の文書「Set up and claim」）。Attribution で元の作者を「Former」（前の貢献者）にしたら消えた
   （[ADR-0058](../adr/0058-original-author-as-former.md)）

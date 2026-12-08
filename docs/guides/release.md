@@ -32,8 +32,14 @@
 7. **一覧に知らせる**: community.obsidian.md にサインインし、Calendared の管理画面で「Check for new releases」を押す。
    自動の審査が始まるので、結果を見る
    - 公開したあとの初めての更新（1.0.0 の次）では、審査のあとに何が要るか（Publish を押し直すか、ひとりでに一覧が新しい版になるか）を確かめて、ここに書き足す
-   - Obsidian のアプリは、一覧そのものではなく、一覧から約 1 時間おきに写される表（`obsidianmd/obsidian-releases` の `community-plugins.json`）を読む。
-     一覧に出てからアプリで見えるまで、しばらくかかる
+   - Obsidian のアプリは、一覧そのものではなく、一覧から写される表（`obsidianmd/obsidian-releases` の `community-plugins.json`）を読む。
+     この表にないあいだは、アプリの検索に出ず、一覧のページの「Add to Obsidian」を押しても「見つからない」になる
+   - 表は、`obsidianmd/obsidian-releases` の GitHub Actions「Mirror community JSON」が写す。予定は毎時 17 分で
+     （`.github/workflows/mirror-community-json.yml`）、実際は数分〜十数分遅れて始まる。写す元の表
+     （`https://community.obsidian.md/assets/community-plugins.json`）は最大 1 時間キャッシュされるので、一覧に出た直後の回では古い表を写し、
+     1 回分遅れることがある。初めて一覧に出たときは約 2 時間かかった（[archive/publishing.md](../archive/publishing.md) の「申請の結果」）
+   - 写されたかは、Actions の画面（動いた時刻）か、`community-plugins.json` のコミットの履歴（「chore: Mirror community plugins and themes」）で見る。
+     写されたあとは、アプリでコミュニティプラグインの画面を開き直す（出なければ再起動する）
 
 ## 審査で見られること
 
