@@ -1,7 +1,7 @@
 <!doctype html>
 <!--
   The parts-of-the-screen image (ui-guide.png / ui-guide-ja.png). Layout follows docs/screenshots/README.md.
-  Open as ui-guide.html#en or ui-guide.html#ja. The window shot is ui-raw.png next to this file (not committed).
+  Open as ui-guide.html#en or ui-guide.html#ja (add -note, as #ja-note, for bigger text that still reads on a phone). The window shot is ui-raw.png next to this file (not committed).
 -->
 <html><head><meta charset="utf-8">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Sans+JP:wght@400;600&display=block">
@@ -15,13 +15,21 @@
   #shot { position:absolute; left:460px; top:90px; width:944px; height:440px; overflow:hidden; border-radius:12px;
           box-shadow:0 1px 2px rgba(0,0,0,.06), 0 12px 32px rgba(20,20,40,.10); background:#fff; }
   #shot img { position:absolute; left:-294px; top:0; width:1238px; }
-  svg { position:absolute; left:0; top:0; width:1860px; height:640px; }
+  svg { position:absolute; left:0; top:0; width:1860px; height:640px; overflow:visible; }
   .lab { position:absolute; font-size:16px; line-height:24px; white-space:nowrap; display:flex; align-items:center; gap:10px; }
   .icon { flex:none; width:42px; height:36px; border-radius:8px; background:#fff url(ui-raw.png) no-repeat; background-size:1857px 1200px;
           box-shadow:0 0 0 1px #e4e2ec, 0 1px 2px rgba(0,0,0,.06); }
   .lab b { font-weight:600; }
   .lab span { color:var(--sub); }
   .stack span { display:block; }
+  /* note: labels in bands above and below the screen, name on one line and the description under it */
+  /* note: the same background as the listing screenshots (listing-slides.mjs) */
+  html:has(body.note), body.note { background:radial-gradient(120% 90% at 0% 0%,#efe8ff 0%,rgba(239,232,255,0) 60%),
+    radial-gradient(90% 80% at 100% 100%,#ffe9f6 0%,rgba(255,233,246,0) 60%),#fbfaff; }
+  body.note .lab { gap:14px; align-items:flex-start; }
+  body.note .lab b { display:block; font-size:26px; line-height:36px; }
+  body.note .lab span { display:block; font-size:22px; line-height:30px; }
+  body.note .icon { width:56px; height:48px; border-radius:10px; background-size:2476px 1600px; }
   .wrap { white-space:normal; width:290px; }
 </style></head><body>
 <div id="c"><div id="in">
@@ -29,8 +37,10 @@
   <svg id="s"></svg>
 </div></div>
 <script>
-const lang = location.hash === '#ja' ? 'ja' : 'en';
-document.body.className = lang;
+const lang = location.hash.startsWith('#ja') ? 'ja' : 'en', note = location.hash.endsWith('-note');
+document.body.className = lang + (note ? ' note' : '');
+// note: bigger text, the button chips at 2x, and tighter spacing
+const LH = note ? 30 : 24, CHIP = note ? [56, 48, 2] : [42, 36, 1.5], D = note ? 30 : 40;
 // lang tells the browser to use Japanese glyph forms (without it, CJK fallback can pick a Chinese font)
 document.documentElement.lang = lang;
 // window coordinates (from getBoundingClientRect when the shot was taken) -> canvas
@@ -51,39 +61,93 @@ const LABELS = [
   { k:'crumbs',  side:'left',  at:[462, 87] },
   { k:'mini',    side:'left',  at:[366, 121] },
   // stack: description on a second line (keeps the right side as narrow as the left, so the screen sits in the middle)
-  { k:'now',     side:'right', at:[1213, 94], icon:[1185, 82], stack:true },
+  // also: the same button somewhere else (Open now is also in the note's tab title bar); a line from it joins the main line
+  { k:'now',     side:'right', at:[1213, 94], icon:[1185, 82], stack:true, also:[[756, 45]] },
   { k:'cal',     side:'bottom', at:[1038, 408] },
 ];
 const c = document.getElementById('in'), s = document.getElementById('s');
 const el = (n, a) => { const e = document.createElementNS('http://www.w3.org/2000/svg', n); for (const k in a) e.setAttribute(k, a[k]); s.appendChild(e); };
-const GAP = 10;
+const GAP = 10; // between a label and its line
 (async () => {
 // measure only after the web fonts are in
 await Promise.all(Object.values(TEXT).flat().flatMap(t => [400, 600].map(w => document.fonts.load(`${w} 16px ${getComputedStyle(document.body).fontFamily}`, t))));
-for (const L of LABELS) {
+if (note) layoutBands(); else for (const L of LABELS) {
   const [tx, ty] = W(...L.at), [name, desc] = TEXT[L.k];
   const d = document.createElement('div');
   d.className = 'lab' + (L.wrap ? ' wrap' : '') + (L.stack ? ' stack' : '');
   // icon: the button's top-left corner in window coordinates; shown 1.5x in a small chip (buttons are 28x24)
-  const icon = L.icon ? `<i class="icon" style="background-position:${-L.icon[0]*1.5}px ${-L.icon[1]*1.5}px"></i>` : '';
+  const icon = L.icon ? `<i class="icon" style="background-position:${-L.icon[0]*CHIP[2]}px ${-L.icon[1]*CHIP[2]}px"></i>` : '';
   d.innerHTML = `${icon}<div><b>${name}</b>${L.stack ? '' : sep}<span>${desc}</span></div>`;
   c.appendChild(d);
-  const h = d.offsetHeight, w = d.offsetWidth, line1 = L.stack ? h / 2 : L.icon ? 18 : 12; // middle of the first line (or of the chip, or of a stacked label)
-  const ix = L.icon ? 21 : 4; // where a top/bottom line meets the label
+  const h = d.offsetHeight, w = d.offsetWidth, line1 = L.stack ? h / 2 : L.icon ? CHIP[1] / 2 : LH / 2; // middle of the first line (or of the chip, or of a stacked label)
+  const ix = L.icon ? CHIP[0] / 2 : 4; // where a top/bottom line meets the label
   let x1, y1;
-  if (L.side === 'left')  { d.style.left = (SHOT.l - 40 - w) + 'px'; d.style.top = (ty - line1) + 'px'; x1 = SHOT.l - 40 + GAP; y1 = ty; }
-  if (L.side === 'right') { d.style.left = (SHOT.r + 40) + 'px';     d.style.top = (ty - line1) + 'px'; x1 = SHOT.r + 40 - GAP; y1 = ty; }
-  if (L.side === 'bottom') { d.style.left = (tx - ix) + 'px';     d.style.top = (SHOT.b + 40) + 'px'; x1 = tx; y1 = SHOT.b + 40 - 6; }
-  if (L.side === 'top')   { d.style.left = (tx - ix) + 'px';         d.style.top = (SHOT.t - 40 - h) + 'px'; x1 = tx; y1 = SHOT.t - 40 + 6; }
+  if (L.side === 'left')  { d.style.left = (SHOT.l - D - w) + 'px'; d.style.top = (ty - line1) + 'px'; x1 = SHOT.l - D + GAP; y1 = ty; }
+  if (L.side === 'right') { d.style.left = (SHOT.r + D) + 'px';     d.style.top = (ty - line1) + 'px'; x1 = SHOT.r + D - GAP; y1 = ty; }
+  if (L.side === 'bottom') { d.style.left = (tx - ix) + 'px';     d.style.top = (SHOT.b + D) + 'px'; x1 = tx; y1 = SHOT.b + D - 6; }
+  if (L.side === 'top')   { d.style.left = (tx - ix) + 'px';         d.style.top = (SHOT.t - D - h) + 'px'; x1 = tx; y1 = SHOT.t - D + 6; }
   el('line', { x1, y1, x2:tx, y2:ty, stroke:'var(--line)', 'stroke-width':1.25 });
   el('circle', { cx:tx, cy:ty, r:3, fill:'var(--ink)' });
+  // up out of the screen, along the gap above it, and down the right gutter into the main line (right-side labels only)
+  for (const a of L.also || []) {
+    const [ax, ay] = W(...a), by = SHOT.t - 20, gx = SHOT.r + D / 2;
+    el('polyline', { points:`${ax},${ay} ${ax},${by} ${gx},${by} ${gx},${ty}`, fill:'none', stroke:'var(--line)', 'stroke-width':1.25 });
+    el('circle', { cx:ax, cy:ay, r:3, fill:'var(--ink)' });
+  }
+}
+// note: every label sits in a band above or below the screen, so the image is no wider than the screen plus two gutters.
+// A line leaves the screen straight up or down, or first runs out sideways to a gutter and then turns up or down.
+function layoutBands() {
+  const BAND = { sticker:['top'], crumbs:['top', 'left'], now:['top', 'right'], mini:['bottom', 'left'], cal:['bottom'] };
+  const G = 24, Dn = 28, PAD = 28, lo = SHOT.l - G - 4, hi = SHOT.r + G + 4;
+  const items = LABELS.map(L => {
+    const [tx, ty] = W(...L.at), [name, desc] = TEXT[L.k], [band, via] = BAND[L.k];
+    const d = document.createElement('div'); d.className = 'lab';
+    const icon = L.icon ? `<i class="icon" style="background-position:${-L.icon[0]*CHIP[2]}px ${-L.icon[1]*CHIP[2]}px"></i>` : '';
+    d.innerHTML = `${icon}<div><b>${name}</b><span>${desc}</span></div>`;
+    c.appendChild(d);
+    const vx = via === 'left' ? SHOT.l - G : via === 'right' ? SHOT.r + G : tx;
+    return { d, tx, ty, vx, band, also: L.also || [], w: d.offsetWidth, h: d.offsetHeight };
+  });
+  for (const band of ['top', 'bottom']) {
+    const row = items.filter(i => i.band === band).sort((a, b) => a.vx - b.vx);
+    // centre each label on its line, keep it inside the gutters, then push neighbours apart
+    for (const i of row) i.x = Math.min(Math.max(i.vx - i.w / 2, lo), hi - i.w);
+    for (let k = 1; k < row.length; k++) row[k].x = Math.max(row[k].x, row[k-1].x + row[k-1].w + PAD);
+    for (let k = row.length - 1; k >= 0; k--) { if (row[k].x + row[k].w > hi) row[k].x = hi - row[k].w; if (k < row.length - 1) row[k].x = Math.min(row[k].x, row[k+1].x - PAD - row[k].w); }
+    for (const i of row) {
+      i.d.style.left = i.x + 'px';
+      const y = band === 'top' ? SHOT.t - Dn - i.h : SHOT.b + Dn;
+      i.d.style.top = y + 'px';
+      const ey = band === 'top' ? SHOT.t - Dn + 6 : SHOT.b + Dn - 6;
+      const line = pts => el('polyline', { points: pts.map(p => p.join(',')).join(' '), fill:'none', stroke:'var(--line)', 'stroke-width':1.5, 'stroke-linejoin':'round' });
+      const dot = (x, y) => el('circle', { cx:x, cy:y, r:3.5, fill:'var(--ink)' });
+      if (!i.also.length) {
+        line(i.vx === i.tx ? [[i.tx, i.ty], [i.tx, ey]] : [[i.tx, i.ty], [i.vx, i.ty], [i.vx, ey]]);
+      } else {
+        // the same button in two places (top band only): both lines run along the gap just above the screen
+        // and turn up into the middle of the label side by side, the one from the right on the right
+        const by = SHOT.t - 12, mid = i.x + i.w / 2;
+        line([[i.tx, i.ty], [i.vx, i.ty], [i.vx, by], [mid + 9, by], [mid + 9, ey]]);
+        for (const a of i.also) { const [ax, ay] = W(...a); line([[ax, ay], [ax, by], [mid - 9, by], [mid - 9, ey]]); dot(ax, ay); }
+      }
+      dot(i.tx, i.ty);
+    }
+  }
 }
 // crop so the screen sits in the middle: the wider side (left/right, top/bottom) sets both, then a 48px margin
-const M = 48, S = document.getElementById('shot').getBoundingClientRect(), boxes = [...c.querySelectorAll('.lab')].map(e => e.getBoundingClientRect());
+const M = note ? 28 : 48, S = document.getElementById('shot').getBoundingClientRect(), boxes = [...c.querySelectorAll('.lab')].map(e => e.getBoundingClientRect());
 const ex = Math.max(S.left - Math.min(...boxes.map(b => b.left)), Math.max(...boxes.map(b => b.right)) - S.right);
 const ey = Math.max(S.top - Math.min(...boxes.map(b => b.top)), Math.max(...boxes.map(b => b.bottom)) - S.bottom);
-const w = Math.round(S.width + 2 * (ex + M)), h = Math.round(S.height + 2 * (ey + M));
+let w = Math.round(S.width + 2 * (ex + M)), h = Math.round(S.height + 2 * (ey + M));
 c.style.left = (M + ex - S.left) + 'px'; c.style.top = (M + ey - S.top) + 'px';
+if (note) {
+  // note: the same 1200x800 (3:2) as the listing screenshots; scale the content to fill it, keeping a 20px margin
+  const cw = S.width + 2 * ex, ch = S.height + 2 * ey, k = Math.min((1200 - 40) / cw, (800 - 40) / ch);
+  w = 1200; h = 800;
+  c.style.left = c.style.top = '0'; c.style.transformOrigin = '0 0';
+  c.style.transform = `translate(${(w - cw * k) / 2 - (S.left - ex) * k}px, ${(h - ch * k) / 2 - (S.top - ey) * k}px) scale(${k})`;
+}
 const outer = document.getElementById('c'); outer.style.width = w + 'px'; outer.style.height = h + 'px';
 // the size to pass to Chrome's --window-size (read with --dump-dom)
 outer.dataset.size = `${w},${h}`;

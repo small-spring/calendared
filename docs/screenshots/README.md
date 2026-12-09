@@ -6,19 +6,22 @@
 
 ## 画面の各部分の名前（ui-guide.png・ui-guide-ja.png）
 
-窓の画面の外に、絵文字のボタン（Sticker button）・Open now・パンくず・ミニカレンダー・カレンダーの名前と働きを書き、細い線で指したもの。
+窓の画面の上と下に、絵文字のボタン（Sticker button）・Open now・パンくず・ミニカレンダー・カレンダーの名前と働きを書き、細い線で指したもの。
 英語版（`ui-guide.png`）はルートの README の Guide の節で使う。日本語版（`ui-guide-ja.png`）は note などに使う。2026-12-09 に作った。
 
 形の決まり（説明画像のデザインの原則と、Apple のユーザガイドなどの実例を調べて決めた）:
 
-- 名前と説明は画面の外に置き、1 行で「名前 説明」と書く。太字は名前だけで、説明は薄い灰色。字は画面の中の字と同じくらい（16px）
-- 線は細い灰色で、水平か垂直だけ。画面の部品の上を通さない。先は小さな点。枠や紫の飾りは使わない（画面の中の紫と混ざるため）
-- 小さなボタン（絵文字のボタン、Open now）は、ラベルの頭にボタンの 1.5 倍の拡大を付けて、形を見せる
+- 大きさは一覧のスクリーンショットと同じ 1200×800（3:2、書き出しは 2 倍）。背景も同じ（左上に薄い紫、右下に薄いピンクの丸いぼかし、地は #fbfaff）
+- ラベルは画面の上と下の帯に置く。左右に置くと画像が横に長くなり、note（本文の幅は PC で約 620px、スマホで約 350px）や README で縮んだとき字が読めない
+- ラベルは 2 行で、上に太字の名前（26px）、下に薄い灰色の説明（22px）。中身は余白 20px で収まるまで拡大する（いまは約 1.16 倍）。
+  画面の写真は切らない（切ると Open now など、指す先が消える）
+- 線は細い灰色で、水平か垂直だけ。画面からまっすぐ上下に出すか、横の溝まで出てから直角に曲げて帯まで持ってくる。
+  画面の部品の上を通さない。先は小さな点。枠や紫の飾りは使わない（画面の中の紫と混ざるため）
+- 小さなボタン（絵文字のボタン、Open now）は、ラベルの頭にボタンの拡大を付けて、形を見せる
+- Open now はカレンダーの右上と、ノートのタブの題の並びの 2 か所にある。2 本の線を画面のすぐ上で横に走らせ、ラベルの真ん中に並べて入れる
+- Open now は「今日」とは限らない（使っている周期のうちいちばん細かいものの今）。英語は「Go back to now」、日本語は「今へ（Open now）／今日・今週など、今のノートを開く」
 - 書体は IBM Plex Sans（英語版）と IBM Plex Sans JP（日本語版）。名前は SemiBold、説明は Regular。Google Fonts から読む（Figma でも使える）。
   日本語版はページの言葉を `ja` にして、漢字が中国語の字形にならないようにする
-- 画面の写真は画像の真ん中に置く。左右（上下）のうちラベルが広く出ている側に合わせ、その外に 48px の余白を取る。画像の大きさは中身で決まる
-- 右の Open now は、説明を 2 行目に下ろして幅を詰める（1 行だと右だけ広がり、画面が左に寄るため）
-- Open now は「今日」とは限らない（使っている周期のうちいちばん細かいものの今）。日本語は「今へ（Open now）　今日・今週など、今のノートを開く」
 - 手で詰めたいときの写しが Figma の「Calendared 説明画像」にある（文字・線・点を 1 つずつ動かせる）。直したら、この HTML にも同じ値を入れる
 
 作り方:
@@ -26,17 +29,17 @@
 - 下の「撮り直すとき」と同じ準備（英語、プロパティと状態バーを隠す）をした試しの Vault で、見本の今日のノートを開き、
   そのノートのステッカーをいったん外す（絵文字のボタンが、初めて見る人と同じ 😊+ の形で写るように。撮ったら戻す）。
   `require('electron').remote.getCurrentWindow().webContents.capturePage()` で窓全体を撮る（2 倍の PNG）。各部分の位置は、同じときに
-  `getBoundingClientRect()` で読む（`.calendared-nav nav`、`.view-actions` の中の「Manage sticker」、`#pnc-container` の中の「Open now」など）
+  `getBoundingClientRect()` で読む（`.calendared-nav nav`、`.view-actions` の中の「Manage sticker」と「Open now」、`#pnc-container` の中の「Open now」など）
 - 撮った画面を [ui-guide.html](ui-guide.html) と同じフォルダに `ui-raw.png` として置き（git には入れない）、`LABELS` の `at` を読んだ値に直す。
-  線が部品の上を通らないよう、ラベルを置く側（`side`）を選ぶ。言葉は `TEXT` にある（英語は README の言葉に合わせる）
-- Chrome のヘッドレスで、`#en` と `#ja` をそれぞれ撮る。画像の大きさは中身で変わるので、先に `--dump-dom` で `data-size` を読み、それを `--window-size` に渡す
-  （書体をネットから読むので、つながっているときに撮る）:
+  上下どちらの帯に置くか、横の溝を通すかは `layoutBands` の `BAND` で決める。言葉は `TEXT` にある（英語は README の言葉に合わせる）
+- Chrome のヘッドレスで、`#en-note` と `#ja-note` をそれぞれ撮る（書体をネットから読むので、つながっているときに撮る）:
 
   ```bash
-  C="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
-  size=$("$C" --headless=new --allow-file-access-from-files --window-size=2400,1000 --virtual-time-budget=5000 --dump-dom "file://$PWD/ui-guide.html#en" | grep -o 'data-size="[0-9,]*"' | grep -o '[0-9][0-9,]*')
-  "$C" --headless=new --hide-scrollbars --allow-file-access-from-files --force-device-scale-factor=2 --window-size=$size --virtual-time-budget=5000 --screenshot=$PWD/ui-guide.png "file://$PWD/ui-guide.html#en"
+  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars --allow-file-access-from-files --force-device-scale-factor=2 --window-size=1200,800 --virtual-time-budget=5000 --screenshot=$PWD/ui-guide.png "file://$PWD/ui-guide.html#en-note"
   ```
+
+- `#en` と `#ja`（`-note` なし）は、前の形（ラベルを画面の左右にも置く横長の絵、字は 16px）。いまは使っていない。
+  大きさが中身で変わるので、撮るときは先に `--dump-dom` で `data-size` を読み、それを `--window-size` に渡す
 
 ## 一覧に上げるもの（listing/）
 

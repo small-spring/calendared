@@ -78,7 +78,7 @@ Formats with `gggg` or `ww` can number weeks differently around New Year; the se
 
 ## Guide
 
-<img src="docs/screenshots/ui-guide.png" alt="The parts of the screen: the sticker button above the note, breadcrumbs and a mini calendar under it, and the calendar in the sidebar with Open now at its top right">
+<img src="docs/screenshots/ui-guide.png" alt="The parts of the screen: breadcrumbs and a mini calendar above the note, the sticker button and Open now in its tab title bar, and the calendar in the sidebar with another Open now at its top right">
 
 <details>
 <summary><b>The calendar</b></summary>
