@@ -1,0 +1,92 @@
+<!doctype html>
+<!--
+  The parts-of-the-screen image (ui-guide.png / ui-guide-ja.png). Layout follows docs/screenshots/README.md.
+  Open as ui-guide.html#en or ui-guide.html#ja. The window shot is ui-raw.png next to this file (not committed).
+-->
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Sans+JP:wght@400;600&display=block">
+<style>
+  :root { --ink:#1d1b26; --sub:#6b6880; --line:#9a96ab; }
+  html,body { margin:0; background:#f5f5f7; }
+  body { font-family:"IBM Plex Sans",sans-serif; color:var(--ink); }
+  body.ja { font-family:"IBM Plex Sans JP",sans-serif; }
+  #c { position:relative; overflow:hidden; }
+  #in { position:absolute; width:1860px; height:640px; }
+  #shot { position:absolute; left:460px; top:90px; width:944px; height:440px; overflow:hidden; border-radius:12px;
+          box-shadow:0 1px 2px rgba(0,0,0,.06), 0 12px 32px rgba(20,20,40,.10); background:#fff; }
+  #shot img { position:absolute; left:-294px; top:0; width:1238px; }
+  svg { position:absolute; left:0; top:0; width:1860px; height:640px; }
+  .lab { position:absolute; font-size:16px; line-height:24px; white-space:nowrap; display:flex; align-items:center; gap:10px; }
+  .icon { flex:none; width:42px; height:36px; border-radius:8px; background:#fff url(ui-raw.png) no-repeat; background-size:1857px 1200px;
+          box-shadow:0 0 0 1px #e4e2ec, 0 1px 2px rgba(0,0,0,.06); }
+  .lab b { font-weight:600; }
+  .lab span { color:var(--sub); }
+  .stack span { display:block; }
+  .wrap { white-space:normal; width:290px; }
+</style></head><body>
+<div id="c"><div id="in">
+  <div id="shot"><img src="ui-raw.png"></div>
+  <svg id="s"></svg>
+</div></div>
+<script>
+const lang = location.hash === '#ja' ? 'ja' : 'en';
+document.body.className = lang;
+// lang tells the browser to use Japanese glyph forms (without it, CJK fallback can pick a Chinese font)
+document.documentElement.lang = lang;
+// window coordinates (from getBoundingClientRect when the shot was taken) -> canvas
+const OX = 460 - 294, OY = 90, SHOT = { l:460, t:90, r:460 + 944, b:90 + 440 };
+const W = (x, y) => [x + OX, y + OY];
+const TEXT = {
+  en: { sticker:['Sticker button','Add an emoji to the note'], crumbs:['Breadcrumbs','Jump to the week, month, or year'],
+        mini:['Mini calendar','Move to nearby days'], now:['Open now','Go back to now'],
+        cal:['Calendar','Click a day, week, month, or year to open its note'] },
+  ja: { sticker:['絵文字のボタン','ノートに絵文字を付ける'], crumbs:['パンくず','週・月・年のノートへ'],
+        mini:['ミニカレンダー','前後の日へ'], now:['今へ（Open now）','今日・今週など、今のノートを開く'],
+        cal:['カレンダー','日付・週・月・年を押すと、そのノートが開く'] },
+}[lang];
+const sep = lang === 'ja' ? '　' : ' ';
+// side: where the label sits; at: the point on the UI the line ends at (window coordinates)
+const LABELS = [
+  { k:'sticker', side:'top',   at:[728, 45], icon:[714, 45] },
+  { k:'crumbs',  side:'left',  at:[462, 87] },
+  { k:'mini',    side:'left',  at:[366, 121] },
+  // stack: description on a second line (keeps the right side as narrow as the left, so the screen sits in the middle)
+  { k:'now',     side:'right', at:[1213, 94], icon:[1185, 82], stack:true },
+  { k:'cal',     side:'bottom', at:[1038, 408] },
+];
+const c = document.getElementById('in'), s = document.getElementById('s');
+const el = (n, a) => { const e = document.createElementNS('http://www.w3.org/2000/svg', n); for (const k in a) e.setAttribute(k, a[k]); s.appendChild(e); };
+const GAP = 10;
+(async () => {
+// measure only after the web fonts are in
+await Promise.all(Object.values(TEXT).flat().flatMap(t => [400, 600].map(w => document.fonts.load(`${w} 16px ${getComputedStyle(document.body).fontFamily}`, t))));
+for (const L of LABELS) {
+  const [tx, ty] = W(...L.at), [name, desc] = TEXT[L.k];
+  const d = document.createElement('div');
+  d.className = 'lab' + (L.wrap ? ' wrap' : '') + (L.stack ? ' stack' : '');
+  // icon: the button's top-left corner in window coordinates; shown 1.5x in a small chip (buttons are 28x24)
+  const icon = L.icon ? `<i class="icon" style="background-position:${-L.icon[0]*1.5}px ${-L.icon[1]*1.5}px"></i>` : '';
+  d.innerHTML = `${icon}<div><b>${name}</b>${L.stack ? '' : sep}<span>${desc}</span></div>`;
+  c.appendChild(d);
+  const h = d.offsetHeight, w = d.offsetWidth, line1 = L.stack ? h / 2 : L.icon ? 18 : 12; // middle of the first line (or of the chip, or of a stacked label)
+  const ix = L.icon ? 21 : 4; // where a top/bottom line meets the label
+  let x1, y1;
+  if (L.side === 'left')  { d.style.left = (SHOT.l - 40 - w) + 'px'; d.style.top = (ty - line1) + 'px'; x1 = SHOT.l - 40 + GAP; y1 = ty; }
+  if (L.side === 'right') { d.style.left = (SHOT.r + 40) + 'px';     d.style.top = (ty - line1) + 'px'; x1 = SHOT.r + 40 - GAP; y1 = ty; }
+  if (L.side === 'bottom') { d.style.left = (tx - ix) + 'px';     d.style.top = (SHOT.b + 40) + 'px'; x1 = tx; y1 = SHOT.b + 40 - 6; }
+  if (L.side === 'top')   { d.style.left = (tx - ix) + 'px';         d.style.top = (SHOT.t - 40 - h) + 'px'; x1 = tx; y1 = SHOT.t - 40 + 6; }
+  el('line', { x1, y1, x2:tx, y2:ty, stroke:'var(--line)', 'stroke-width':1.25 });
+  el('circle', { cx:tx, cy:ty, r:3, fill:'var(--ink)' });
+}
+// crop so the screen sits in the middle: the wider side (left/right, top/bottom) sets both, then a 48px margin
+const M = 48, S = document.getElementById('shot').getBoundingClientRect(), boxes = [...c.querySelectorAll('.lab')].map(e => e.getBoundingClientRect());
+const ex = Math.max(S.left - Math.min(...boxes.map(b => b.left)), Math.max(...boxes.map(b => b.right)) - S.right);
+const ey = Math.max(S.top - Math.min(...boxes.map(b => b.top)), Math.max(...boxes.map(b => b.bottom)) - S.bottom);
+const w = Math.round(S.width + 2 * (ex + M)), h = Math.round(S.height + 2 * (ey + M));
+c.style.left = (M + ex - S.left) + 'px'; c.style.top = (M + ey - S.top) + 'px';
+const outer = document.getElementById('c'); outer.style.width = w + 'px'; outer.style.height = h + 'px';
+// the size to pass to Chrome's --window-size (read with --dump-dom)
+outer.dataset.size = `${w},${h}`;
+})();
+</script>
+</body></html>
