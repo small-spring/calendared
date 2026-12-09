@@ -24,6 +24,7 @@ Calendared の文書。まず「誰が読むか」で分け、開発向けの中
 - [features/stickers.md](features/stickers.md): ステッカー（Stickers）
 - [features/migrations.md](features/migrations.md): ノートの移行（Migrate notes。書式の変換、ステッカーのプロパティの付け替え、移行の案内）
 - [features/quarter-year-start.md](features/quarter-year-start.md): 四半期と年を好きな月から始める（Starts in。年度に合わせる）
+- [features/with-other-plugins.md](features/with-other-plugins.md): ほかのプラグイン（Templater・ICS・Tasks・Dataview・Day Planner・Rollover Daily Todos）と一緒に使う
 
 ## コードの仕組み（code/）
 

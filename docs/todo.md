@@ -42,6 +42,8 @@
   だめなら次の版で入る（検索は名前・作者・短い説明だけを見る。[ADR-0060](adr/0060-readme-as-front-door.md)）— 自分
 - GitHub のリポジトリの About に、説明（短い説明と同じ文）と topics（`obsidian-plugin`・`calendar`・`daily-notes`・`periodic-notes` など）を入れる — 自分
 - 一覧のページの README が新しい版に変わったら、折りたたみ（`<details>`）と絵が出るかを見る — 自分と Claude
+- 次の版を出すとき、README に、ほかのプラグインとの組み合わせ（[features/with-other-plugins.md](features/with-other-plugins.md)）を短く足す。
+  「Coming from another plugin」の、コアのデイリーノートの書式をそろえる話とまとめる — Claude
 - 元の作者から [#93](https://github.com/luiisca/obsidian-periodic-notes-calendar/issues/93) に返事が来たら、README のクレジットを内容に合わせて直す — 自分と Claude
 
 ## 3. いつか（必要になったら・要望が出たら）
@@ -186,7 +188,7 @@
   マスの情報が増える良さより、表示が込み入って崩れる悪さのほうが大きいと考えた。見直すきっかけ: Calendar から移る人から、点の量が
   ないので困るという声が出たら
 - Google カレンダーなど外の予定を、Calendared が読む・出す・同期する（2026-12-09）: 予定の画面は Day Planner・Full Calendar、
-  日のノートに書き込むのは ICS と Templater でできる。Calendared は、それらと一緒に動くことを確かめて組み合わせ方を書くにとどめる。
+  日のノートに書き込むのは ICS と Templater でできる。Calendared は、それらと一緒に動くことを確かめて組み合わせ方を書くにとどめる（[features/with-other-plugins.md](features/with-other-plugins.md)）。
   見直すきっかけ: 組み合わせでは足りない使い方が出てきたら
 - 開いている設定画面を、テンプレート・フォルダのファイルの変化に付いていかせる（2026-11-02）: 開いたまま消しても、開き直すまで
   前の表示が残る。コアのデイリーノートも同じで、保存された設定は正しく扱われる。見直すきっかけ: 古い表示にとまどったら（[ADR-0049](adr/0049-template-path-as-is.md)）
