@@ -6,82 +6,18 @@ Jump from a day to its year in one click, and mark any note with an emoji.
 **[Add to Obsidian](https://community.obsidian.md/plugins/calendared)** · Desktop and mobile · Obsidian 1.13.1 or later<br>
 Using Periodic Notes, Calendar, or core Daily notes? [Your notes can stay where they are.](#coming-from-another-plugin)
 
-<img src="docs/screenshots/listing/desktop-1.png" alt="Every periodic note, calendared: today's note with breadcrumbs and a mini calendar, and a month of stickers in the sidebar calendar">
+<img src="docs/screenshots/ui-guide.png" alt="The parts of the screen: breadcrumbs and a mini calendar above the note, the sticker button and Open now in its tab title bar, and the calendar in the sidebar with another Open now at its top right">
 
 Click a day, week, month, or year in the calendar to open its note, or to create it. Dots show which notes exist.
 
 ## Features
 
-<img src="docs/screenshots/listing/desktop-3.png" alt="Day to year, one click away: breadcrumbs and a mini calendar above a daily note">
+### The calendar
 
-Breadcrumbs and a mini calendar sit above every periodic note. Click a larger period to open its note, or a nearby one
-to move.
-
-<img src="docs/screenshots/listing/desktop-2.png" alt="Emoji for any period: the sticker picker on a monthly note, and stickers on days, weeks, the month, and the year">
-
-Give any periodic note one emoji. It is saved in a property (`sticker: 🚀`), so it stays with the note.
-
-<img src="docs/screenshots/listing/desktop-4.png" alt="Daily to yearly, your way: each period turned on or off in the settings">
-
-Turn each period on or off, with its own name format, folder, and template. Weeks start on Saturday, Sunday, or Monday.
-Quarters and years can start in any month, for fiscal years.
-
-<p>
-  <img src="docs/screenshots/listing/mobile-1.png" alt="The calendar on a phone" width="32%">
-  <img src="docs/screenshots/listing/mobile-2.png" alt="Breadcrumbs and a mini calendar on a phone" width="32%">
-  <img src="docs/screenshots/listing/mobile-3.png" alt="Searching emoji in Japanese on a phone" width="32%">
-</p>
-
-Works on phones, too. Search emoji in English and up to 20 more languages.
-
-## Ideas
-
-- **Weekly review**: From any day's note, click its week in the breadcrumbs.
-- **Mood or habit log**: A sticker per day, and the month at a glance.
-- **Fiscal year**: Quarterly and yearly notes that start in April.
-
-## Getting started
-
-1. In Obsidian, open **Settings → Community plugins → Browse**, search for "Calendared", and install and enable it
-   (the first time, turn off **Restricted mode**).
-2. In **Settings → Calendared → Periodic notes**, turn on the periods you use (daily and weekly are on at first).
-   Click one to set its format, folder, and template. Create the folder in Obsidian first.
-3. Click the calendar icon in the ribbon, then click today. After you confirm, your first daily note opens.
-4. Click the sticker button (😊+) in the note's tab title bar to give it an emoji.
-
-## Coming from another plugin
-
-Your notes can stay where they are. Calendared has its own settings, so point it at them:
-
-- **Periodic Notes, Calendar, or core Daily notes**: For each period, enter the format and folder you used.
-  Under the format, the settings show how many of your notes it reads.
-- **Notes in year or month folders** (like `Daily/2026/2026-12-08.md`): Put the folders in the format
-  (`YYYY/YYYY-MM-DD`). The calendar looks for each note at the folder plus the name the format writes.
-- **Weekly notes named like `gggg-[W]ww`** (Periodic Notes' default): They work. The settings offer `GGGG-[W]WW`, which
-  matches the calendar's ISO week numbers, and can rename your notes to it.
-- **Core Daily notes**: If you keep it on (some plugins, such as Day Planner, read its settings), give it the same format
-  and folder. Otherwise each can create its own note for the same day.
-- **Periodic Notes Calendar** (the plugin Calendared is based on): Its stickers were tags like `#😀` in the note, which
-  Calendared doesn't read. Add them again, or write `sticker: 😀` in the note's properties.
-
-## FAQ
-
-**My notes don't show up on the calendar.** The calendar looks for each note at the period's folder plus the name the
-format writes, exactly. If your notes are in year or month folders, put those in the format (`YYYY/MM/YYYY-MM-DD`).
-
-**Week numbers differ from my old notes.** Calendared always numbers weeks by ISO 8601, whichever day your week starts on.
-Formats with `gggg` or `ww` can number weeks differently around New Year; the settings warn about this.
-
-**How do I open the calendar again?** Click the calendar icon in the ribbon, or run **Calendared: Toggle calendar interface**.
-
-**Does it go online?** Only when you add an emoji search language ([Network use](#network-use)).
-
-## Guide
-
-<img src="docs/screenshots/ui-guide.png" alt="The parts of the screen: breadcrumbs and a mini calendar above the note, the sticker button and Open now in its tab title bar, and the calendar in the sidebar with another Open now at its top right">
+The calendar in the sidebar follows the note you have open. **Open now** goes back to now.
 
 <details>
-<summary><b>The calendar</b></summary>
+<summary><b>More about the calendar</b></summary>
 
 - Click a date, a week number, the month, or the year to open its note, or to create it (you are asked first unless
   **Confirm before creating notes** is off). Ctrl/Cmd-click opens it in a new tab.
@@ -94,8 +30,15 @@ Formats with `gggg` or `ww` can number weeks differently around New Year; the se
 
 </details>
 
+### Breadcrumbs and mini calendar
+
+<img src="docs/screenshots/listing/desktop-3.png" alt="Day to year, one click away: breadcrumbs and a mini calendar above a daily note">
+
+Breadcrumbs and a mini calendar sit above every periodic note. Click a larger period to open its note, or a nearby one
+to move.
+
 <details>
-<summary><b>Breadcrumbs and mini calendar</b></summary>
+<summary><b>More about breadcrumbs and the mini calendar</b></summary>
 
 ```
             2026 › Q4 › Oct › W44 › 30th            ← breadcrumbs
@@ -111,8 +54,14 @@ Formats with `gggg` or `ww` can number weeks differently around New Year; the se
 
 </details>
 
+### Stickers
+
+<img src="docs/screenshots/listing/desktop-2.png" alt="Emoji for any period: the sticker picker on a monthly note, and stickers on days, weeks, the month, and the year">
+
+Give any periodic note one emoji. It is saved in a property (`sticker: 🚀`), so it stays with the note.
+
 <details>
-<summary><b>Stickers</b></summary>
+<summary><b>More about stickers</b></summary>
 
 - A note has at most one sticker, in a property (`sticker` by default, set by **Sticker property**). Writing
   `sticker: 🎉` yourself works too. `tags`, `aliases`, and `cssclasses` can't be used.
@@ -125,20 +74,12 @@ Formats with `gggg` or `ww` can number weeks differently around New Year; the se
 
 </details>
 
-<details>
-<summary><b>Commands and hotkeys</b></summary>
+### Daily to yearly, your way
 
-| Command | What it does |
-| --- | --- |
-| Open today's / this week's / this month's / this quarter's / this year's note | Open (or create) the current note of that period |
-| Open previous / next periodic note | Open the note before or after the open one in its period. Doesn't create notes |
-| Toggle calendar interface | Open or close the calendar |
-| Manage sticker / Remove sticker | Add, change, or remove the open note's sticker |
+<img src="docs/screenshots/listing/desktop-4.png" alt="Daily to yearly, your way: each period turned on or off in the settings">
 
-No hotkeys are set by default. For example, in **Settings → Hotkeys**: Cmd/Ctrl+D for today's note, Cmd/Ctrl+← / → for
-the previous / next note (this replaces moving to the line's start / end in the editor), Cmd/Ctrl+M for this month's note.
-
-</details>
+Turn each period on or off, with its own name format, folder, and template. Weeks start on Saturday, Sunday, or Monday.
+Quarters and years can start in any month, for fiscal years.
 
 <details>
 <summary><b>Note names and weeks</b></summary>
@@ -192,6 +133,33 @@ notes start empty with a notice. These placeholders are replaced when a note is 
 
 </details>
 
+### On your phone
+
+<p>
+  <img src="docs/screenshots/listing/mobile-1.png" alt="The calendar on a phone" width="32%">
+  <img src="docs/screenshots/listing/mobile-2.png" alt="Breadcrumbs and a mini calendar on a phone" width="32%">
+  <img src="docs/screenshots/listing/mobile-3.png" alt="Searching emoji in Japanese on a phone" width="32%">
+</p>
+
+Works on phones, too. Search emoji in English and up to 20 more languages.
+
+### More
+
+<details>
+<summary><b>Commands and hotkeys</b></summary>
+
+| Command | What it does |
+| --- | --- |
+| Open today's / this week's / this month's / this quarter's / this year's note | Open (or create) the current note of that period |
+| Open previous / next periodic note | Open the note before or after the open one in its period. Doesn't create notes |
+| Toggle calendar interface | Open or close the calendar |
+| Manage sticker / Remove sticker | Add, change, or remove the open note's sticker |
+
+No hotkeys are set by default. For example, in **Settings → Hotkeys**: Cmd/Ctrl+D for today's note, Cmd/Ctrl+← / → for
+the previous / next note (this replaces moving to the line's start / end in the editor), Cmd/Ctrl+M for this month's note.
+
+</details>
+
 <details>
 <summary><b>Colors and sticker size</b></summary>
 
@@ -212,6 +180,48 @@ Use a [CSS snippet](https://help.obsidian.md/Extending+Obsidian/CSS+snippets):
 ```
 
 </details>
+
+## Ideas
+
+- **Weekly review**: From any day's note, click its week in the breadcrumbs.
+- **Mood or habit log**: A sticker per day, and the month at a glance.
+- **Fiscal year**: Quarterly and yearly notes that start in April.
+
+## Getting started
+
+1. In Obsidian, open **Settings → Community plugins → Browse**, search for "Calendared", and install and enable it
+   (the first time, turn off **Restricted mode**).
+2. In **Settings → Calendared → Periodic notes**, turn on the periods you use (daily and weekly are on at first).
+   Click one to set its format, folder, and template. Create the folder in Obsidian first.
+3. Click the calendar icon in the ribbon, then click today. After you confirm, your first daily note opens.
+4. Click the sticker button (😊+) in the note's tab title bar to give it an emoji.
+
+## Coming from another plugin
+
+Your notes can stay where they are. Calendared has its own settings, so point it at them:
+
+- **Periodic Notes, Calendar, or core Daily notes**: For each period, enter the format and folder you used.
+  Under the format, the settings show how many of your notes it reads.
+- **Notes in year or month folders** (like `Daily/2026/2026-12-08.md`): Put the folders in the format
+  (`YYYY/YYYY-MM-DD`). The calendar looks for each note at the folder plus the name the format writes.
+- **Weekly notes named like `gggg-[W]ww`** (Periodic Notes' default): They work. The settings offer `GGGG-[W]WW`, which
+  matches the calendar's ISO week numbers, and can rename your notes to it.
+- **Core Daily notes**: If you keep it on (some plugins, such as Day Planner, read its settings), give it the same format
+  and folder. Otherwise each can create its own note for the same day.
+- **Periodic Notes Calendar** (the plugin Calendared is based on): Its stickers were tags like `#😀` in the note, which
+  Calendared doesn't read. Add them again, or write `sticker: 😀` in the note's properties.
+
+## FAQ
+
+**My notes don't show up on the calendar.** The calendar looks for each note at the period's folder plus the name the
+format writes, exactly. If your notes are in year or month folders, put those in the format (`YYYY/MM/YYYY-MM-DD`).
+
+**Week numbers differ from my old notes.** Calendared always numbers weeks by ISO 8601, whichever day your week starts on.
+Formats with `gggg` or `ww` can number weeks differently around New Year; the settings warn about this.
+
+**How do I open the calendar again?** Click the calendar icon in the ribbon, or run **Calendared: Toggle calendar interface**.
+
+**Does it go online?** Only when you add an emoji search language ([Network use](#network-use)).
 
 ## Network use
 

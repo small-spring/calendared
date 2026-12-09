@@ -68,6 +68,7 @@
 | [0058](0058-original-author-as-former.md) | 一覧の Attribution では、元の作者を「Former」（前の貢献者）にする | 公開 | 採用 | 2026-12-08 | 済 |
 | [0059](0059-listing-screenshots-with-headlines.md) | 一覧のスクリーンショットは、短い見出しを付けた絵にする | 公開 | 採用 | 2026-12-08 | 済 |
 | [0060](0060-readme-as-front-door.md) | README は入口にする（絵を先に、乗り換える人を迎え、細かい使い方は畳む）。短い説明には探す人の言葉を入れる | 公開 | 採用 | 2026-12-08 | 済 |
+| [0061](0061-readme-features-and-guide-merged.md) | README の Features と Guide を 1 つにし、頭の絵を画面の各部分の説明の絵にする | 公開 | 採用 | 2026-12-09 | 済 |
 <!-- adr-index:end -->
 
 ## 書き方

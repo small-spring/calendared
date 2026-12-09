@@ -1,13 +1,13 @@
 # スクリーンショットの置き場所
 
 使う人に見せる画像を置く。コミュニティの一覧のページに上げる見出し付きの絵（`listing/`）と、画面の各部分の名前を書き込んだ絵（`ui-guide.png`、日本語版は `ui-guide-ja.png`）がある。
-ルートの [README.md](../../README.md) は `listing/` の `desktop-1.png`〜`desktop-4.png` と `mobile-1.png`〜`mobile-3.png`、Guide の節の頭で `ui-guide.png` を使う（名前を変えたら README も直す）。
+ルートの [README.md](../../README.md) は、頭で `ui-guide.png` を、Features の節で `listing/` の `desktop-2.png`〜`desktop-4.png` と `mobile-1.png`〜`mobile-3.png` を使う（名前を変えたら README も直す）。
 どれも PNG で、個人的なノートの名前や中身が写らないようにする。
 
 ## 画面の各部分の名前（ui-guide.png・ui-guide-ja.png）
 
 窓の画面の上と下に、絵文字のボタン（Sticker button）・Open now・パンくず・ミニカレンダー・カレンダーの名前と働きを書き、細い線で指したもの。
-英語版（`ui-guide.png`）はルートの README の Guide の節で使う。日本語版（`ui-guide-ja.png`）は note などに使う。2026-12-09 に作った。
+英語版（`ui-guide.png`）はルートの README の頭で使う（[ADR-0061](../adr/0061-readme-features-and-guide-merged.md)）。日本語版（`ui-guide-ja.png`）は note などに使う。2026-12-09 に作った。
 
 形の決まり（説明画像のデザインの原則と、Apple のユーザガイドなどの実例を調べて決めた）:
 
