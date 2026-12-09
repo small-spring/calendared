@@ -1,7 +1,7 @@
 {
   "name": "calendared",
   "version": "1.0.0",
-  "description": "Open your daily, weekly, monthly, quarterly, and yearly notes from a calendar, breadcrumbs, and a mini calendar. Mark any periodic note with an emoji sticker.",
+  "description": "Open your daily, weekly, monthly, quarterly, and yearly periodic notes from a calendar, breadcrumbs, and a mini calendar. Mark notes with emoji stickers. Supports fiscal years and week numbers.",
   "author": "small-spring",
   "main": "dist/main.js",
   "type": "module",
